@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/
+models/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+.env
