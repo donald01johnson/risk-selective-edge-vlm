@@ -1,0 +1,60 @@
+=== DriveLM-nuScenes audit ===
+scenes: 696
+key frames: 4072
+key frames per scene: min=4 max=8 mean=5.85
+unique CAM_FRONT paths: 4072
+CAM_FRONT files found on disk: 4072 | missing: 0
+
+objects by camera tag
+  CAM_FRONT: 7641
+  CAM_BACK: 4367
+  CAM_FRONT_RIGHT: 2038
+  CAM_FRONT_LEFT: 1697
+  CAM_BACK_RIGHT: 816
+  CAM_BACK_LEFT: 679
+
+object categories (all cameras)
+  Vehicle: 12730
+  Pedestrian: 1969
+  Traffic element: 1875
+  Cycle: 381
+  Others: 283
+
+object categories on CAM_FRONT
+  Vehicle: 4881
+  Traffic element: 1528
+  Pedestrian: 943
+  Cycle: 152
+  Others: 137
+
+object status on CAM_FRONT
+  Moving: 3721
+  Stationary: 2392
+  None: 1528
+
+CAM_FRONT objects without a 2d_bbox: 0
+frames with >=1 CAM_FRONT object: 3719 (91.3%)
+
+frames containing each category on CAM_FRONT
+  Vehicle: 3060
+  Traffic element: 1387
+  Pedestrian: 792
+  Cycle: 145
+  Others: 115
+
+QA items per category: {'perception': 162480, 'prediction': 123436, 'planning': 87968, 'behavior': 4072}
+  perception: total=162480 front_only=18163 mixed=7392 no_tag=110782 other_cam_only=26143
+  prediction: total=123436 front_only=45561 mixed=21622 no_tag=93 other_cam_only=56160
+  planning: total=87968 front_only=27581 mixed=3885 no_tag=18520 other_cam_only=37982
+  behavior: total=4072 no_tag=4072
+
+QA item field names seen
+  Q: 377956
+  A: 377956
+  C: 377956
+  con_up: 377956
+  con_down: 377956
+  cluster: 377956
+  layer: 377956
+
+index written to: manifests/keyframes_index.csv
