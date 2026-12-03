@@ -1,0 +1,17 @@
+=== Labeller A: labels/pilot_v0_1_donald.csv ===
+labelled: 50 | labels: {'high': 15, 'moderate': 15, 'low': 19, 'cannot_assess': 1}
+borderline flags used: 0
+idle (> 120s, excluded from timing): {'P001': 2228.2}
+timing over 49 images: total=223s median=2.7s mean=4.6s p90=7.4s max=25.8s; under 3s: 28
+notes: {'P010': 'too dark', 'P027': 'image is not clear', 'P028': 'dark'}
+
+labels by group:
+  no_objects: low=7, moderate=0, high=1, cannot_assess=0
+  static_only: low=4, moderate=1, high=1, cannot_assess=1
+  vehicle_only: low=2, moderate=5, high=8, cannot_assess=0
+  vru: low=6, moderate=9, high=5, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=6, moderate=5, high=6, cannot_assess=1
+  1: low=7, moderate=5, high=5, cannot_assess=0
+  2: low=6, moderate=5, high=4, cannot_assess=0
