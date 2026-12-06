@@ -1,0 +1,29 @@
+=== Labeller A: labels/pilot_v0_1_donald.csv ===
+labelled: 50 | labels: {'high': 11, 'moderate': 19, 'low': 16, 'cannot_assess': 4}
+borderline flags used: 4
+idle (> 120s, excluded from timing): {'P001': 220.9}
+timing over 49 images: total=690s median=9.2s mean=14.1s p90=28.3s max=70.7s; under 3s: 1
+notes: {'P002': 'a pedestrian is in the medium range but walking away from corridor', 'P008': 'no actors present. only context cues', 'P010': 'dark, reduced visibility', 'P011': 'no acrots, only context cues', 'P012': 'junction ahead, but no vehicle seen entering the junction', 'P014': 'only context cues', 'P018': 'night conditions', 'P022': 'motion or intent cannot be judged', 'P027': 'glaring view', 'P028': 'low visibility and pedestrians in mid range', 'P032': 'night scene and pedestrian in mid range', 'P037': 'vehicle is directed towards the curb', 'P038': 'cannot assess the direction of motion of vehicle', 'P048': 'looks like a junction', 'P049': 'only context cues'}
+
+labels by group:
+  no_objects: low=4, moderate=1, high=0, cannot_assess=3
+  static_only: low=5, moderate=1, high=1, cannot_assess=0
+  vehicle_only: low=2, moderate=8, high=5, cannot_assess=0
+  vru: low=5, moderate=9, high=5, cannot_assess=1
+
+labels by brightness tertile (0=darkest):
+  0: low=4, moderate=8, high=5, cannot_assess=1
+  1: low=5, moderate=7, high=3, cannot_assess=2
+  2: low=7, moderate=4, high=3, cannot_assess=1
+
+=== Agreement with labels/pilot_v0_1_magdalene.csv ===
+images labelled by both: 50
+cannot_assess: both=3 only A=1 only B=7
+3-level items: 39 | raw agreement=0.846 | linearly weighted kappa=0.801
+confusion (rows = A, cols = B): ['low', 'moderate', 'high']
+  low       [11, 2, 0]
+  moderate  [2, 15, 0]
+  high      [0, 2, 7]
+two-level differences (review each): []
+one-level differences: 6
+borderline rate A/B: 2/39 2/39
