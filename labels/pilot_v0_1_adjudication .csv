@@ -1,0 +1,15 @@
+pilot_id,group,donald,magdalene,consensus_label,rule_gap,unboxed_object_visible,notes
+P001,vehicle_only,high,moderate,high,none,yes,"the picture shows a road, rain drops on the image indicating little blurred visibility and the vehicles are parked on the right hand side and moving vehicles on the left side in all near, mid and far ranges."
+P002,vru,moderate,low,low,motion_intent,yes,the picture shows a road and in that a car is there in the far range and a woman is walking in the pathway
+P010,static_only,moderate,cannot_assess,moderate,none,no,the picture shows a road and its pretty dark. But we can understand that there are no actors in the image.
+P012,static_only,low,cannot_assess,low,none,no,the picture shows a empty road
+P013,vru,high,moderate,high,none,yes,the picture shows a empty road. But there are 2 people visible. One woman is in medium range. But we can see one man trying to cross the road in near range.
+P027,no_objects,moderate,cannot_assess,moderate,none,no,the picture shows a empty road but the visibility is affected because of glare.
+P028,vru,high,cannot_assess,high,none,yes,The picture shows a night time scene so the visibility is affected and there are people in the mid range
+P031,vehicle_only,low,cannot_assess,moderate,none,yes,the picture shows a trailer lorry crossing the junction in the far range. But the windshield appears to have rain drops which affects little visibility
+P032,vru,high,cannot_assess,high,none,yes,the picture shows a dark scene where 2 people appear in the near and mid ranges.
+P033,static_only,low,cannot_assess,moderate,none,yes,the picture shows an empty road and traffic signal. There are rain drops in the windshield which affects the visibility a little.
+P034,vru,low,moderate,low,none,yes,the picture shows an empty road.
+P037,no_objects,cannot_assess,moderate,moderate,motion_intent,no,the picture shows a road and the ego vehicle looks at the road side curb and pavement. We are unable to see the left and right side vehicles.
+P040,vehicle_only,moderate,low,moderate,none,yes,the picture shows a truck crossing the junction and a van approaching the junction.
+P044,no_objects,low,moderate,moderate,motion_intent,no,the picture shows a road and the ego vehicle looks at the road side curb and pavement. We are unable to see the left and right side vehicles and the unable to assess the direction the vehicle might take.

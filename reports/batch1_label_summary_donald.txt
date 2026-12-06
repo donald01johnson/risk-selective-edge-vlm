@@ -1,0 +1,17 @@
+=== Labeller A: labels/batch1_v0_2_donald.csv ===
+labelled: 50 | labels: {'low': 20, 'moderate': 22, 'high': 7, 'cannot_assess': 1}
+borderline flags used: 2
+visibility: {'none': 37, 'clear': 11, 'slight': 2}
+A: timing over 50 images: total=1275s median=16.1s mean=25.5s p90=66.0s max=93.6s; under 3s: 0
+notes: {'Q025': 'corridor is on a pavement', 'Q036': 'torn between low and medium because the corridor is clear but dont know if there is any cross traffic because the car is in a junction', 'Q045': 'the on coming vehicle is close to the corridor and is in between mid and far ranges. '}
+
+labels by group:
+  no_objects: low=5, moderate=2, high=1, cannot_assess=0
+  static_only: low=2, moderate=4, high=0, cannot_assess=1
+  vehicle_only: low=8, moderate=4, high=3, cannot_assess=0
+  vru: low=5, moderate=12, high=3, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=5, moderate=11, high=2, cannot_assess=0
+  1: low=9, moderate=4, high=4, cannot_assess=0
+  2: low=6, moderate=7, high=1, cannot_assess=1
