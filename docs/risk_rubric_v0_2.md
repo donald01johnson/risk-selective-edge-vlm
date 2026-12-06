@@ -1,6 +1,6 @@
-# Risk rubric v0.2
+# Risk rubric v0.2 (frozen 2026-12-06)
 
-Status: v0.2, written 2026-12-06 after the v0.1 pilot (50 frames, two independent labellers, joint review of the 14 differing frames). Visibility rule: Option B (chosen 2026-12-06). Items marked CONFIRM come from the adjudication notes and need the labellers' confirmation before this file is frozen.
+Status: frozen for labelling batch 1. Written after the v0.1 pilot (50 frames, two independent labellers, joint review of the 14 differing frames). Visibility rule: Option B. The pavement definition and the sight-line bullet were confirmed by both labellers on 2026-12-06.
 Project: Risk-Selective Edge Vision-Language Reasoning with Object Grounding and Conformal Abstention for Driving-Scene Assessment
 
 ## 1. What is being labelled
@@ -32,11 +32,11 @@ This is a visual-evidence label. It is **not** a collision probability, a predic
 
 **moderate**: at least one of:
 - a vehicle or obstruction overlapping the corridor at mid range,
-- a large vehicle close beside the corridor (for example parked at the kerb at near range),
-- a pedestrian or cyclist beside the corridor at mid range (CONFIRM: a pedestrian on a separate pavement or path, walking along or away from the road, is not "beside the corridor"; based on P002),
+- a vehicle close beside the corridor at near range, whether parked or not (widened from "large vehicle" because pilot frame P001 matched no bullet),
+- a pedestrian or cyclist beside the corridor at mid range. A pedestrian on a separate pavement or path, walking along or away from the road, is not "beside the corridor",
 - a vehicle at or entering a junction ahead at mid range,
 - visibility is **clear** (night, glare, heavy rain, fog, heavy droplets), even with no actor,
-- the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked (CONFIRM: based on P037 and P044).
+- the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.
 
 **high**: at least one of:
 - a pedestrian or cyclist in the corridor or at its edge at near or mid range,
@@ -84,13 +84,14 @@ Droplets or dirt on the lens count as a visibility reduction. They do not by the
 | P010 | moderate (clear) | Dark, no actors. |
 | P027 | moderate (clear) | Glare on an empty road. Grade the glare as clear. |
 | P040 | moderate | A truck is crossing a junction and a van is approaching it. |
+| P037, P044 | moderate | Ego vehicle faces the kerb and cannot see cross traffic. |
 | P012 | low | Empty road, nothing entering the junction. |
 | P034 | low | Empty road. |
-| P002 | low | A pedestrian on a pathway and a car in the far range (CONFIRM). |
-| P031 | low (slight) | Trailer crossing a junction at far range, droplets on the lens. Adjudicated as moderate under v0.1; low under Option B. |
-| P033 | low (slight) | Empty road and signal, droplets on the lens. Adjudicated as moderate under v0.1; low under Option B. |
-| P037, P044 | moderate | Ego vehicle faces the kerb and cannot see cross traffic (CONFIRM). |
-| P001 | unresolved | Adjudicated high, but no high bullet has been named. Name one, or relabel. |
+| P002 | low | A pedestrian on a pathway and a car in the far range. |
+| P031 | low (slight) | Trailer crossing a junction at far range, droplets on the lens. |
+| P033 | low (slight) | Empty road and signal, droplets on the lens. |
+
+P001 is deliberately not an anchor (see section 10).
 
 ## 9. Changes from v0.1 and the evidence
 
@@ -100,13 +101,13 @@ Droplets or dirt on the lens count as a visibility reduction. They do not by the
 | cannot_assess needs "cannot locate the corridor or road users" | Agreement on cannot_assess was weak (kappa 0.35). Six visibility frames were resolved to a level in review. |
 | Visibility is its own field. Only clear reduction raises the level. | P010 and P027 resolved to moderate with no actor. P031 and P033 had slight droplets only. |
 | Notes required for borderline, cannot_assess and unboxed objects | P013, P034 and P040 had no notes from either labeller. |
-| Added the sight-line bullet and pavement definition (CONFIRM) | P037, P044, P002. |
+| Sight-line bullet and pavement definition added | P037, P044 and P002. |
+| "Large vehicle close beside the corridor" widened to "vehicle" | P001 matched no bullet. |
 
 ## 10. Open items
 
 | Item | Status |
 |---|---|
-| Name the high bullet for P001, or relabel it | Open |
-| Confirm the pavement definition and the sight-line bullet | Open |
+| A vehicle very close beside the corridor at near range (pilot P001: Donald high, Magdalene moderate, rubric text says moderate). To make this high, add a bullet such as "a vehicle immediately beside or touching the corridor edge at near range". | Open. Mark such frames borderline in batch 1 and decide from the disagreements. |
 | Moderate versus high for a close vehicle ahead in ordinary traffic | Open. Check on batch 1. |
 | Agreement on the new cannot_assess definition and the visibility grades | Test on batch 1 |
