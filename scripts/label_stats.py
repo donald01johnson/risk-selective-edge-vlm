@@ -1,25 +1,30 @@
 #!/usr/bin/env python
-"""Summarise pilot labels; with a second labeller, compute agreement.
+"""Summarise labels; with a second labeller, compute agreement.
+
+Works with v0.1 files (no visibility column) and v0.2 files (with visibility).
 
 Usage:
-  python scripts/label_stats.py --labels A.csv --manifest manifests/pilot_v0_1.csv
-  python scripts/label_stats.py --labels A.csv --labels2 B.csv --manifest manifests/pilot_v0_1.csv
+  python scripts/label_stats.py --labels A.csv --manifest M.csv
+  python scripts/label_stats.py --labels A.csv --labels2 B.csv --manifest M.csv
 
-Timing: any image with more than --idle-cutoff seconds is treated as idle and
-excluded from timing statistics (it is listed; it may be real deliberation).
+Timing: images over --idle-cutoff seconds are excluded from timing statistics
+and listed (they may be real deliberation).
 """
 import argparse, csv, statistics
 from collections import Counter, defaultdict
 
 LEVELS = ["low", "moderate", "high"]
 ORD = {l: i for i, l in enumerate(LEVELS)}
+VIS = ["none", "slight", "clear", "severe"]
+VORD = {v: i for i, v in enumerate(VIS)}
 
 
 def read_labels(path):
     out = {}
     for r in csv.DictReader(open(path)):
         if r["label"]:
-            out[r["pilot_id"]] = {"label": r["label"], "bord": int(r["borderline"] or 0),
+            out[r["pilot_id"]] = {"label": r["label"], "vis": (r.get("visibility") or "").strip(),
+                                  "bord": int(r["borderline"] or 0),
                                   "secs": float(r["seconds"] or 0), "note": r.get("note", "")}
     return out
 
@@ -57,6 +62,10 @@ def timing(label, d, cutoff):
               f"max={secs[-1]:.1f}s; under 3s: {sum(1 for x in secs if x < 3)}")
 
 
+def missing_notes(d):
+    return sorted(k for k, v in d.items() if (v["bord"] or v["label"] == "cannot_assess") and not v["note"].strip())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--labels", required=True)
@@ -73,6 +82,11 @@ def main():
     print(f"=== Labeller A: {a.labels} ===")
     print("labelled:", len(A), "| labels:", dict(Counter(v["label"] for v in A.values())))
     print("borderline flags used:", sum(v["bord"] for v in A.values()))
+    if any(v["vis"] for v in A.values()):
+        print("visibility:", dict(Counter(v["vis"] or "MISSING" for v in A.values())))
+    mn = missing_notes(A)
+    if mn:
+        print("borderline/cannot_assess without a note:", mn)
     timing("A", A, a.idle_cutoff)
     notes = {k: v["note"] for k, v in A.items() if v["note"]}
     if notes:
@@ -95,6 +109,11 @@ def main():
         print("images labelled by both:", len(common))
         print("labels B:", dict(Counter(B[k]["label"] for k in common)),
               "| borderline flags B:", sum(B[k]["bord"] for k in common))
+        if any(B[k]["vis"] for k in common):
+            print("visibility B:", dict(Counter(B[k]["vis"] or "MISSING" for k in common)))
+        mnb = missing_notes(B)
+        if mnb:
+            print("B borderline/cannot_assess without a note:", mnb)
         both3 = [k for k in common if A[k]["label"] in ORD and B[k]["label"] in ORD]
         ca_both = sum(1 for k in common if A[k]["label"] == B[k]["label"] == "cannot_assess")
         ca_a = sum(1 for k in common if A[k]["label"] == "cannot_assess" and B[k]["label"] != "cannot_assess")
@@ -123,11 +142,24 @@ def main():
               f"| kappa={cohen_kappa(cap):.3f} | uses A={sum(x for x,_ in cap)} B={sum(y for _,y in cap)}")
         print("(the 3-level kappa above excludes every frame where either labeller used cannot_assess)")
 
-        print("\nframes to review (labels differ):")
+        vk = [k for k in common if A[k]["vis"] in VORD and B[k]["vis"] in VORD]
+        if vk:
+            vp = [(VORD[A[k]["vis"]], VORD[B[k]["vis"]]) for k in vk]
+            print(f"\nvisibility ({len(vk)} frames): raw agreement={sum(1 for x,y in vp if x==y)/len(vp):.3f} "
+                  f"| linearly weighted kappa={weighted_kappa(vp, 4):.3f}")
+            print("visibility confusion (rows = A, cols = B):", VIS)
+            for i, v in enumerate(VIS):
+                print(f"  {v:7s}", [sum(1 for x, y in vp if x == i and y == j) for j in range(4)])
+            big = [k for k in vk if abs(VORD[A[k]["vis"]] - VORD[B[k]["vis"]]) >= 2]
+            print("visibility differs by 2+ grades:", big)
+
+        print("\nframes to review (label or visibility differs):")
         for k in common:
-            if A[k]["label"] != B[k]["label"]:
+            if A[k]["label"] != B[k]["label"] or (A[k]["vis"] and B[k]["vis"] and A[k]["vis"] != B[k]["vis"]):
                 g = man.get(k, {}).get("group", "?")
-                print(f"  {k} {g:12s} A={A[k]['label']}({A[k]['bord']}) B={B[k]['label']}({B[k]['bord']}) "
+                va = f" vis={A[k]['vis']}" if A[k]["vis"] else ""
+                vb = f" vis={B[k]['vis']}" if B[k]["vis"] else ""
+                print(f"  {k} {g:12s} A={A[k]['label']}({A[k]['bord']}){va} B={B[k]['label']}({B[k]['bord']}){vb} "
                       f"| A: {A[k]['note'][:60]} | B: {B[k]['note'][:60]}")
         timing("B", B, a.idle_cutoff)
 
