@@ -9,4 +9,4 @@ Q036,vru,moderate,low,none,none,moderate,none,sight_line,yes,ego vehicle is appr
 Q037,vehicle_only,low,moderate,none,none,moderate,none,range_band,yes,"A vehicle is there in the corridor but most part of the vehicle is in far range, but some part of the vehicle is in mid range. So we can mark moderate"
 Q039,vru,moderate,low,none,none,moderate,none,sight_line,no,the ego vehicle is in junction so cannot assess approaching vehicle
 Q043,vru,moderate,moderate,slight,clear,moderate,clear,visibility_grade,no,the image shows more droplets
-Q048,vehicle_only,low,moderate,none,none,moderate,none,other,yes,there is a tree in the corridor mid range. so moderate risk 
+Q048,vehicle_only,low,moderate,none,none,low,none,corridor_definition,yes,"there is a tree in the corridor mid range. so moderate risk | revised 2026-12-06: tree is roadside, not an obstruction"

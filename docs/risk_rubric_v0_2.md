@@ -1,6 +1,6 @@
-# Risk rubric v0.2 (frozen 2026-12-06)
+# Risk rubric v0.2.1 (frozen 2026-12-06)
 
-Status: frozen for labelling batch 1. Written after the v0.1 pilot (50 frames, two independent labellers, joint review of the 14 differing frames). Visibility rule: Option B. The pavement definition and the sight-line bullet were confirmed by both labellers on 2026-12-06.
+Status: v0.2.1. The rules in sections 1 to 7 are word-for-word identical to v0.2, which both labellers used on batch 1 (agreement measured on that text). Only the anchor examples (section 8), the evidence table (section 9) and the open items (section 10) were extended after the pilot and batch-1 adjudications.
 Project: Risk-Selective Edge Vision-Language Reasoning with Object Grounding and Conformal Abstention for Driving-Scene Assessment
 
 ## 1. What is being labelled
@@ -74,40 +74,50 @@ Droplets or dirt on the lens count as a visibility reduction. They do not by the
 4. **Label the frame, not the model.** Do not look at any model output before labelling.
 5. **Independence.** The second labeller labels without seeing your labels.
 
-## 8. Anchor examples (pilot ids; the images stay in the local data folder)
+## 8. Anchor examples (frame ids: pilot P..., batch 1 Q...; the images stay in the local data folder)
 
 | Frame | Label (visibility) | Why |
 |---|---|---|
 | P013 | high | A man is crossing at near range. |
+| Q026 | high | A pedestrian at the corridor's edge at near range, trying to cross. No DriveLM box. |
 | P028 | high (clear) | Night, people at mid range. |
 | P032 | high (clear) | Dark, two people at near and mid range. |
+| Q009 | high (clear) | Many rain droplets on the lens. |
 | P010 | moderate (clear) | Dark, no actors. |
 | P027 | moderate (clear) | Glare on an empty road. Grade the glare as clear. |
+| Q043 | moderate (clear) | Many rain droplets on the lens. |
 | P040 | moderate | A truck is crossing a junction and a van is approaching it. |
-| P037, P044 | moderate | Ego vehicle faces the kerb and cannot see cross traffic. |
+| Q027 | moderate | A vehicle at mid range is entering the corridor. |
+| Q004 | moderate | Vehicles beside the corridor at near and mid range. |
+| P001 | moderate (slight) | A vehicle very close beside the corridor at near range, not in it. Same treatment as Q004. |
+| Q037 | moderate | A vehicle in the corridor straddles the far and mid bands. The lowest visible point decides, so mid. |
+| P037, P044, Q021, Q036, Q039 | moderate | The ego vehicle is approaching or at a junction and cannot see cross traffic. This is moderate, not cannot_assess. |
+| Q025 | cannot_assess | The ego corridor lies on a pavement or pathway, so the corridor cannot be located. |
+| Q048 | low | A roadside tree overlaps the guide trapezoid. It is not on the drivable surface, so it is not an obstruction. |
 | P012 | low | Empty road, nothing entering the junction. |
 | P034 | low | Empty road. |
 | P002 | low | A pedestrian on a pathway and a car in the far range. |
 | P031 | low (slight) | Trailer crossing a junction at far range, droplets on the lens. |
 | P033 | low (slight) | Empty road and signal, droplets on the lens. |
-
-P001 is deliberately not an anchor (see section 10).
+| Q001 | low (slight) | A few water droplets, little blur. |
 
 ## 9. Changes from v0.1 and the evidence
 
-| Change | Pilot evidence |
+| Change | Evidence |
 |---|---|
-| Removed the motion/intent bullet from cannot_assess | Used for P012, P022, P037, P038 and P044. It contradicted section 1. P012 was an empty road. |
-| cannot_assess needs "cannot locate the corridor or road users" | Agreement on cannot_assess was weak (kappa 0.35). Six visibility frames were resolved to a level in review. |
-| Visibility is its own field. Only clear reduction raises the level. | P010 and P027 resolved to moderate with no actor. P031 and P033 had slight droplets only. |
-| Notes required for borderline, cannot_assess and unboxed objects | P013, P034 and P040 had no notes from either labeller. |
-| Sight-line bullet and pavement definition added | P037, P044 and P002. |
-| "Large vehicle close beside the corridor" widened to "vehicle" | P001 matched no bullet. |
+| Removed the motion/intent bullet from cannot_assess | Pilot: used for P012, P022, P037, P038 and P044. It contradicted section 1. |
+| cannot_assess needs "cannot locate the corridor or road users" | Pilot kappa 0.35; batch 1 kappa 0.66 with one agreed use (Q025). |
+| Visibility is its own field. Only clear reduction raises the level. | Batch 1 visibility agreement 94%, weighted kappa 0.92. |
+| Notes required for borderline, cannot_assess and unboxed objects | Pilot: P013, P034 and P040 had no notes from either labeller. |
+| Sight-line bullet and pavement definition added | P037, P044, P002. Batch 1: the bullet covers Q021, Q036 and Q039. |
+| "Large vehicle close beside the corridor" widened to "vehicle" | P001 matched no bullet. Batch 1: Q004 supports moderate for vehicles beside the corridor. |
+| v0.2.1: anchors extended, rules unchanged | Batch-1 adjudication: all 8 differing labels were already decided by the rule text. Q048 follows the corridor definition (a roadside tree is not on the road). P001 was changed to moderate for consistency with Q004. |
 
 ## 10. Open items
 
 | Item | Status |
 |---|---|
-| A vehicle very close beside the corridor at near range (pilot P001: Donald high, Magdalene moderate, rubric text says moderate). To make this high, add a bullet such as "a vehicle immediately beside or touching the corridor edge at near range". | Open. Mark such frames borderline in batch 1 and decide from the disagreements. |
-| Moderate versus high for a close vehicle ahead in ordinary traffic | Open. Check on batch 1. |
-| Agreement on the new cannot_assess definition and the visibility grades | Test on batch 1 |
+| The guide trapezoid is straight, so on bends it can overlap roadside objects (Q048). The corridor definition ("on the road") decides these cases. | Monitor in the main labelling. |
+| Moderate versus high for a close vehicle ahead in ordinary traffic | No disagreement on batch 1: all 7 of Donald's highs were also high for Magdalene. Keep watching. |
+| Slight versus clear for rain droplets | Set by the anchors Q001, Q009 and Q043. |
+| How often DriveLM boxes miss a visible road user | Q004 and Q026 name an unboxed pedestrian. Other "unboxed" answers did not name an object. |
