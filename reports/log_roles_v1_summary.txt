@@ -1,0 +1,8 @@
+logs: 50 | frames: 4072 | seed 42 | trials 50000 | best score 0.1660
+all: mean brightness 100.1 | pedestrian/cyclist frames 0.225 | minority prefix (n015) share 0.435
+role   logs frames capacity  need  bright    vru minority
+test     12    961      281   250   101.0  0.226    0.396
+cal      14    920      350   200   100.6  0.224    0.459
+dev       8    881      200   100    99.8  0.234    0.397
+pool     16   1310      385     -    99.2  0.219    0.473
+written: splits/log_roles_v1.csv
