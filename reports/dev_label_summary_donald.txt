@@ -1,0 +1,17 @@
+=== Labeller A: labels/dev_donald.csv ===
+labelled: 100 | labels: {'moderate': 63, 'high': 10, 'low': 27}
+borderline flags used: 0
+visibility: {'slight': 22, 'none': 45, 'clear': 33}
+A: images over 120s (excluded from timing, may be real deliberation): {'D029': 169.0}
+A: timing over 99 images: total=1018s median=6.8s mean=10.3s p90=18.3s max=73.1s; under 3s: 1
+
+labels by group:
+  no_objects: low=7, moderate=8, high=1, cannot_assess=0
+  static_only: low=3, moderate=11, high=0, cannot_assess=0
+  vehicle_only: low=7, moderate=18, high=5, cannot_assess=0
+  vru: low=10, moderate=26, high=4, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=9, moderate=23, high=3, cannot_assess=0
+  1: low=10, moderate=20, high=3, cannot_assess=0
+  2: low=8, moderate=20, high=4, cannot_assess=0
