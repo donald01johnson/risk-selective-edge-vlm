@@ -1,8 +1,8 @@
 === Labeller A: labels/pilot_v0_1_donald.csv ===
 labelled: 50 | labels: {'high': 11, 'moderate': 19, 'low': 16, 'cannot_assess': 4}
 borderline flags used: 4
-idle (> 120s, excluded from timing): {'P001': 220.9}
-timing over 49 images: total=690s median=9.2s mean=14.1s p90=28.3s max=70.7s; under 3s: 1
+A: images over 120s (excluded from timing, may be real deliberation): {'P001': 220.9}
+A: timing over 49 images: total=690s median=9.2s mean=14.1s p90=28.3s max=70.7s; under 3s: 1
 notes: {'P002': 'a pedestrian is in the medium range but walking away from corridor', 'P008': 'no actors present. only context cues', 'P010': 'dark, reduced visibility', 'P011': 'no acrots, only context cues', 'P012': 'junction ahead, but no vehicle seen entering the junction', 'P014': 'only context cues', 'P018': 'night conditions', 'P022': 'motion or intent cannot be judged', 'P027': 'glaring view', 'P028': 'low visibility and pedestrians in mid range', 'P032': 'night scene and pedestrian in mid range', 'P037': 'vehicle is directed towards the curb', 'P038': 'cannot assess the direction of motion of vehicle', 'P048': 'looks like a junction', 'P049': 'only context cues'}
 
 labels by group:
@@ -18,6 +18,7 @@ labels by brightness tertile (0=darkest):
 
 === Agreement with labels/pilot_v0_1_magdalene.csv ===
 images labelled by both: 50
+labels B: {'moderate': 20, 'low': 13, 'high': 7, 'cannot_assess': 10} | borderline flags B: 3
 cannot_assess: both=3 only A=1 only B=7
 3-level items: 39 | raw agreement=0.846 | linearly weighted kappa=0.801
 confusion (rows = A, cols = B): ['low', 'moderate', 'high']
@@ -27,3 +28,25 @@ confusion (rows = A, cols = B): ['low', 'moderate', 'high']
 two-level differences (review each): []
 one-level differences: 6
 borderline rate A/B: 2/39 2/39
+
+all labels incl. cannot_assess: raw agreement=0.720 | unweighted kappa=0.610
+cannot_assess as yes/no: raw agreement=0.840 | kappa=0.355 | uses A=4 B=10
+(the 3-level kappa above excludes every frame where either labeller used cannot_assess)
+
+frames to review (labels differ):
+  P001 vehicle_only A=high(0) B=moderate(1) | A:  | B: Vehicles are in between Low and Moderate zone 
+  P002 vru          A=moderate(1) B=low(0) | A: a pedestrian is in the medium range but walking away from co | B: 
+  P010 static_only  A=moderate(0) B=cannot_assess(0) | A: dark, reduced visibility | B: Surrounding Lights are dim which makes it hard to depict the
+  P012 static_only  A=low(1) B=cannot_assess(0) | A: junction ahead, but no vehicle seen entering the junction | B: Depends on the Movement of Vehicle
+  P013 vru          A=high(0) B=moderate(0) | A:  | B: 
+  P027 no_objects   A=moderate(0) B=cannot_assess(0) | A: glaring view | B: Severe Glare conditons
+  P028 vru          A=high(0) B=cannot_assess(0) | A: low visibility and pedestrians in mid range | B: Dim light conditons worsens the Danger Estimation Levels
+  P031 vehicle_only A=low(1) B=cannot_assess(0) | A:  | B: Foggy conditions makes it difficult to access the danger lev
+  P032 vru          A=high(0) B=cannot_assess(0) | A: night scene and pedestrian in mid range | B: No proper lights worsens the danger conditions 
+  P033 static_only  A=low(0) B=cannot_assess(1) | A:  | B: Estimation levels cannot be rightly chosen due to Foggy/Rain
+  P034 vru          A=low(0) B=moderate(0) | A:  | B: 
+  P037 no_objects   A=cannot_assess(0) B=moderate(0) | A: vehicle is directed towards the curb | B: Depends on Movement of car
+  P040 vehicle_only A=moderate(0) B=low(0) | A:  | B: 
+  P044 no_objects   A=low(0) B=moderate(1) | A:  | B: Depends on Movement of Vehicle
+B: images over 120s (excluded from timing, may be real deliberation): {'P001': 261.6, 'P010': 121.1, 'P032': 176.3}
+B: timing over 47 images: total=947s median=11.0s mean=20.2s p90=42.2s max=114.8s; under 3s: 0

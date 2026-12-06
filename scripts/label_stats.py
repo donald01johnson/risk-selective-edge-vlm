@@ -2,11 +2,11 @@
 """Summarise pilot labels; with a second labeller, compute agreement.
 
 Usage:
-  python scripts/label_stats.py --labels pilot_labels_Donald.csv --manifest manifests/pilot_v0_1.csv
+  python scripts/label_stats.py --labels A.csv --manifest manifests/pilot_v0_1.csv
   python scripts/label_stats.py --labels A.csv --labels2 B.csv --manifest manifests/pilot_v0_1.csv
 
-Timing: any image with more than --idle-cutoff seconds is treated as an idle
-page (tab left open), listed, and excluded from timing statistics.
+Timing: any image with more than --idle-cutoff seconds is treated as idle and
+excluded from timing statistics (it is listed; it may be real deliberation).
 """
 import argparse, csv, statistics
 from collections import Counter, defaultdict
@@ -35,6 +35,28 @@ def weighted_kappa(pairs, k=3):
     return float("nan") if de == 0 else 1 - do / de
 
 
+def cohen_kappa(pairs):
+    """Unweighted Cohen's kappa for nominal labels."""
+    n = len(pairs)
+    if n == 0:
+        return float("nan")
+    po = sum(1 for x, y in pairs if x == y) / n
+    pa = Counter(x for x, _ in pairs); pb = Counter(y for _, y in pairs)
+    pe = sum((pa[c] / n) * (pb[c] / n) for c in set(pa) | set(pb))
+    return float("nan") if pe == 1 else (po - pe) / (1 - pe)
+
+
+def timing(label, d, cutoff):
+    idle = {k: v["secs"] for k, v in d.items() if v["secs"] > cutoff}
+    secs = sorted(v["secs"] for v in d.values() if v["secs"] <= cutoff)
+    if idle:
+        print(f"{label}: images over {cutoff:.0f}s (excluded from timing, may be real deliberation): {idle}")
+    if secs:
+        print(f"{label}: timing over {len(secs)} images: total={sum(secs):.0f}s median={statistics.median(secs):.1f}s "
+              f"mean={statistics.mean(secs):.1f}s p90={secs[max(int(0.9*len(secs))-1,0)]:.1f}s "
+              f"max={secs[-1]:.1f}s; under 3s: {sum(1 for x in secs if x < 3)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--labels", required=True)
@@ -51,15 +73,7 @@ def main():
     print(f"=== Labeller A: {a.labels} ===")
     print("labelled:", len(A), "| labels:", dict(Counter(v["label"] for v in A.values())))
     print("borderline flags used:", sum(v["bord"] for v in A.values()))
-    idle = {k: v["secs"] for k, v in A.items() if v["secs"] > a.idle_cutoff}
-    secs = [v["secs"] for v in A.values() if v["secs"] <= a.idle_cutoff]
-    if idle:
-        print(f"idle (> {a.idle_cutoff:.0f}s, excluded from timing):", idle)
-    if secs:
-        s = sorted(secs)
-        print(f"timing over {len(s)} images: total={sum(s):.0f}s median={statistics.median(s):.1f}s "
-              f"mean={statistics.mean(s):.1f}s p90={s[max(int(0.9*len(s))-1,0)]:.1f}s max={s[-1]:.1f}s; "
-              f"under 3s: {sum(1 for x in s if x < 3)}")
+    timing("A", A, a.idle_cutoff)
     notes = {k: v["note"] for k, v in A.items() if v["note"]}
     if notes:
         print("notes:", notes)
@@ -79,6 +93,8 @@ def main():
         common = sorted(set(A) & set(B))
         print(f"\n=== Agreement with {a.labels2} ===")
         print("images labelled by both:", len(common))
+        print("labels B:", dict(Counter(B[k]["label"] for k in common)),
+              "| borderline flags B:", sum(B[k]["bord"] for k in common))
         both3 = [k for k in common if A[k]["label"] in ORD and B[k]["label"] in ORD]
         ca_both = sum(1 for k in common if A[k]["label"] == B[k]["label"] == "cannot_assess")
         ca_a = sum(1 for k in common if A[k]["label"] == "cannot_assess" and B[k]["label"] != "cannot_assess")
@@ -98,6 +114,22 @@ def main():
             print("one-level differences:", len(one))
             print("borderline rate A/B:",
                   f"{sum(A[k]['bord'] for k in both3)}/{len(both3)}", f"{sum(B[k]['bord'] for k in both3)}/{len(both3)}")
+
+        four = [(A[k]["label"], B[k]["label"]) for k in common]
+        print(f"\nall labels incl. cannot_assess: raw agreement={sum(1 for x,y in four if x==y)/len(four):.3f} "
+              f"| unweighted kappa={cohen_kappa(four):.3f}")
+        cap = [(A[k]["label"] == "cannot_assess", B[k]["label"] == "cannot_assess") for k in common]
+        print(f"cannot_assess as yes/no: raw agreement={sum(1 for x,y in cap if x==y)/len(cap):.3f} "
+              f"| kappa={cohen_kappa(cap):.3f} | uses A={sum(x for x,_ in cap)} B={sum(y for _,y in cap)}")
+        print("(the 3-level kappa above excludes every frame where either labeller used cannot_assess)")
+
+        print("\nframes to review (labels differ):")
+        for k in common:
+            if A[k]["label"] != B[k]["label"]:
+                g = man.get(k, {}).get("group", "?")
+                print(f"  {k} {g:12s} A={A[k]['label']}({A[k]['bord']}) B={B[k]['label']}({B[k]['bord']}) "
+                      f"| A: {A[k]['note'][:60]} | B: {B[k]['note'][:60]}")
+        timing("B", B, a.idle_cutoff)
 
 
 if __name__ == "__main__":
