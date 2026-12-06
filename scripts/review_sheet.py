@@ -5,10 +5,14 @@
 Examples:
   --labels A.csv --manifest M.csv --root DATA --group vehicle_only --label high --out sheet.jpg
   --labels A.csv --labels2 B.csv --manifest M.csv --root DATA --ids P001,P002 --out sheet.jpg
+  add --json v1_1_train_nus.json to draw the DriveLM CAM_FRONT key-object boxes (red) so you can
+  tell which visible objects have NO box.
 With --labels2 each caption shows A and B labels ('*' marks borderline) and both notes.
 """
-import argparse, csv, os
+import argparse, csv, json, os, re
 from PIL import Image, ImageDraw
+
+TAG = re.compile(r"<(c\d+),(CAM_[A-Z_]+),([-\d.]+),([-\d.]+)>")
 
 
 def resolve(path, root):
@@ -25,6 +29,7 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--root", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--json", help="DriveLM v1_1_train_nus.json, to draw CAM_FRONT key-object boxes")
     ap.add_argument("--group")
     ap.add_argument("--label")
     ap.add_argument("--ids", help="comma-separated pilot ids, e.g. P001,P002")
@@ -37,6 +42,7 @@ def main():
     if a.labels2:
         second = {r["pilot_id"]: r for r in csv.DictReader(open(a.labels2))}
     want = set(a.ids.split(",")) if a.ids else None
+    data = json.load(open(os.path.expanduser(a.json))) if a.json else None
 
     rows = []
     for r in csv.DictReader(open(a.labels)):
@@ -57,14 +63,29 @@ def main():
     tiles = []
     for r, m in rows:
         im = Image.open(resolve(m["front_image"], root)).convert("RGB")
-        im = im.resize((a.width, int(im.height * a.width / im.width)))
+        sc = a.width / im.width
+        im = im.resize((a.width, int(im.height * sc)))
+        d = ImageDraw.Draw(im)
+        nbox = None
+        if data is not None:
+            fr = data.get(m["scene_token"], {}).get("key_frames", {}).get(m["frame_id"], {})
+            nbox = 0
+            for k, v in (fr.get("key_object_infos") or {}).items():
+                mt = TAG.match(k)
+                bb = (v or {}).get("2d_bbox")
+                if mt and mt.group(2) == "CAM_FRONT" and bb and len(bb) == 4:
+                    x1, y1, x2, y2 = [c * sc for c in bb]
+                    d.rectangle([x1, y1, x2, y2], outline=(255, 60, 60), width=2)
+                    d.text((x1 + 2, max(y1 - 11, 0)), str(v.get("Category", "?")), fill=(255, 255, 0))
+                    nbox += 1
         s2 = second.get(r["pilot_id"])
         if s2:
             cap = (f'{r["pilot_id"]} {m["group"]} | A: {r["label"]}' + ("*" if r.get("borderline") == "1" else "") +
                    f' | B: {s2["label"]}' + ("*" if s2.get("borderline") == "1" else ""))
         else:
             cap = f'{r["pilot_id"]}  {m["group"]}  ->  {r["label"]}' + ("  [borderline]" if r.get("borderline") == "1" else "")
-        d = ImageDraw.Draw(im)
+        if nbox is not None:
+            cap += f" | boxes: {nbox}"
         d.rectangle([0, 0, a.width, 16], fill=(0, 0, 0))
         d.text((4, 2), cap, fill=(255, 255, 255))
         lines = []
