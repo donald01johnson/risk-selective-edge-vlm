@@ -1,0 +1,17 @@
+=== Labeller A: labels/batch1_v0_2_magdalene.csv ===
+labelled: 50 | labels: {'low': 20, 'moderate': 20, 'high': 8, 'cannot_assess': 2}
+borderline flags used: 0
+visibility: {'slight': 3, 'clear': 11, 'none': 36}
+A: timing over 50 images: total=802s median=8.2s mean=16.0s p90=38.1s max=81.3s; under 3s: 1
+notes: {'Q021': 'vehicle is in junction and cannot tell whether any road user is in or beside it.', 'Q025': 'there is a pathway in the corridor.'}
+
+labels by group:
+  no_objects: low=4, moderate=2, high=2, cannot_assess=0
+  static_only: low=2, moderate=4, high=0, cannot_assess=1
+  vehicle_only: low=6, moderate=5, high=3, cannot_assess=1
+  vru: low=8, moderate=9, high=3, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=4, moderate=11, high=2, cannot_assess=1
+  1: low=8, moderate=4, high=5, cannot_assess=0
+  2: low=8, moderate=5, high=1, cannot_assess=1
