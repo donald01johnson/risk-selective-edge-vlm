@@ -1,0 +1,12 @@
+pilot_id,group,donald,magdalene,donald_vis,magdalene_vis,consensus_label,consensus_vis,rule_gap,unboxed_object_visible,notes
+Q001,vru,low,low,none,slight,low,slight,visibility_grade,no,the image has slight water droplets showing little blur
+Q004,vru,moderate,low,none,none,moderate,none,near_beside,yes,the picture shows vehicles next to the corridor in near and mid ranges. one pedestrian is not marked in red box. 
+Q009,vru,high,high,clear,slight,high,clear,visibility_grade,yes,more rain droplets are visible in the image. 
+Q021,vehicle_only,low,cannot_assess,none,none,moderate,none,sight_line,no,the picture shows the ego vehicle approaching a junction and we cannot check if any vehicle is approaching. 
+Q026,no_objects,low,high,none,none,high,none,near_beside,yes,there is a pedestrian in the right bottom corner trying to cross the road. its near the edge of corridor. 
+Q027,vehicle_only,moderate,low,none,none,moderate,none,near_beside,yes,there is a vehicle in the mid range trying to enter the corridor
+Q036,vru,moderate,low,none,none,moderate,none,sight_line,yes,ego vehicle is approaching the junction
+Q037,vehicle_only,low,moderate,none,none,moderate,none,range_band,yes,"A vehicle is there in the corridor but most part of the vehicle is in far range, but some part of the vehicle is in mid range. So we can mark moderate"
+Q039,vru,moderate,low,none,none,moderate,none,sight_line,no,the ego vehicle is in junction so cannot assess approaching vehicle
+Q043,vru,moderate,moderate,slight,clear,moderate,clear,visibility_grade,no,the image shows more droplets
+Q048,vehicle_only,low,moderate,none,none,moderate,none,other,yes,there is a tree in the corridor mid range. so moderate risk 
