@@ -1,6 +1,6 @@
-# Risk rubric v0.2.1 (frozen 2026-12-06)
+# Risk rubric v0.2.2 (rules frozen 2026-12-06; anchors extended 2026-12-10)
 
-Status: v0.2.1. The rules in sections 1 to 7 are word-for-word identical to v0.2, which both labellers used on batch 1 (agreement measured on that text). Only the anchor examples (section 8), the evidence table (section 9) and the open items (section 10) were extended after the pilot and batch-1 adjudications.
+Status: v0.2.2 (anchors extended after the dev adjudication; rules unchanged). The rules in sections 1 to 7 are word-for-word identical to v0.2, which both labellers used on batch 1 (agreement measured on that text). Only the anchor examples (section 8), the evidence table (section 9) and the open items (section 10) were extended after the pilot and batch-1 adjudications.
 Project: Risk-Selective Edge Vision-Language Reasoning with Object Grounding and Conformal Abstention for Driving-Scene Assessment
 
 ## 1. What is being labelled
@@ -100,6 +100,11 @@ Droplets or dirt on the lens count as a visibility reduction. They do not by the
 | P031 | low (slight) | Trailer crossing a junction at far range, droplets on the lens. |
 | P033 | low (slight) | Empty road and signal, droplets on the lens. |
 | Q001 | low (slight) | A few water droplets, little blur. |
+| D012, D014, D020, D030, D035, D047, D052, D061, D068, D069 | moderate | Decided by the sight-line bullet: the ego vehicle is at or approaching a junction or turn and the view of cross traffic is blocked. |
+| D056 | high (clear) | A pedestrian beside the corridor at mid range with clear visibility. |
+| D049 | moderate (clear) | Clear visibility alone, no actor needed. |
+| D046 | low (slight) | Visibility judged slight, so no floor. |
+| D090 | moderate | A vehicle overlapping the corridor at mid range (not high). |
 
 ## 9. Changes from v0.1 and the evidence
 
@@ -112,6 +117,7 @@ Droplets or dirt on the lens count as a visibility reduction. They do not by the
 | Sight-line bullet and pavement definition added | P037, P044, P002. Batch 1: the bullet covers Q021, Q036 and Q039. |
 | "Large vehicle close beside the corridor" widened to "vehicle" | P001 matched no bullet. Batch 1: Q004 supports moderate for vehicles beside the corridor. |
 | v0.2.1: anchors extended, rules unchanged | Batch-1 adjudication: all 8 differing labels were already decided by the rule text. Q048 follows the corridor definition (a roadside tree is not on the road). P001 was changed to moderate for consistency with Q004. |
+| v0.2.2: dev anchors added, rules unchanged | Dev adjudication (100 frames, 23 reviewed): the sight-line bullet decided 15 frames and the clear-versus-slight visibility line decided 10. |
 
 ## 10. Open items
 
