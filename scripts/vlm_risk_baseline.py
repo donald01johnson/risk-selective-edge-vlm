@@ -4,7 +4,9 @@
 Modes
   score     multiple-choice scoring: probabilities over the answer letters from ONE forward pass
             (risk level or visibility grade). Options are asked in two orders and averaged to cancel letter bias.
-  describe  greedy generation of a JSON list of relevant objects with 0-1000 relative boxes (for grounding).
+  describe  greedy generation of a short JSON list of the objects that matter (label + rough position words).
+            Boxes are NOT requested: the 2B model's own boxes were unreliable, so object claims are verified later
+            by an independent detector. Truncated or messy JSON is salvaged object by object.
 
 Outputs go to outputs/<run>/ as JSONL, one line per frame; reruns skip frames already written.
 Use --dry-run to test the plumbing without loading a model.
@@ -38,9 +40,9 @@ VIS_DEF = """Grade the visibility in this front-camera driving image.
 - severe: the road or road users cannot be located.
 Droplets or dirt on the lens count as a visibility reduction."""
 
-DESCRIBE = """List the road users, vehicles, traffic signals and obstacles in this driving image that matter for assessing driving risk.
-Report bbox coordinates in JSON format, relative to the image on a 0 to 1000 scale. Output JSON only, in this form:
-{"objects": [{"label": "pedestrian", "bbox_2d": [x1, y1, x2, y2]}], "risk": "low|moderate|high|cannot_assess", "evidence": "one short sentence naming the objects that justify the risk"}"""
+DESCRIBE = """List up to 8 road users, vehicles, traffic signals and obstacles in this driving image that matter for assessing driving risk. Do not repeat the same object. For each give a short label and where it is: left, center or right; near, mid or far. Do not output coordinates.
+Output JSON only, in exactly this form:
+{"objects": [{"label": "pedestrian", "where": "right, mid"}], "risk": "low|moderate|high|cannot_assess", "evidence": "one short sentence naming the objects that justify the risk"}"""
 
 
 def resolve(path, root):
@@ -94,22 +96,51 @@ class VLM:
 
     def generate(self, image, text, max_new_tokens):
         if self.dry:
-            return '```json\n{"objects": [{"label": "car", "bbox_2d": [100, 500, 300, 700]}], "risk": "low", "evidence": "dry run"}\n```'
+            if random.random() < 0.5:
+                return '```json\n{"objects": [{"label": "car", "where": "left, near"}, {"label": "pedestrian", "where": "right, mid"}], "risk": "high", "evidence": "dry run"}\n```'
+            return '```json\n{"objects": [{"label": "car", "where": "left, near", "risk": "low"}, {"label": "bus", "where": "center, far", "bbox_2d": [10, 20, 30, 40]}, {"label": "truck", "where"'
         inputs = self._inputs(image, text)
         with self.torch.no_grad():
             out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
         return self.processor.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
 
 
-def parse_json(text):
+def parse_objects(text):
+    """Return (objects, risk, evidence, strict_ok). Complete JSON is used when valid; otherwise every
+    complete {...} object that has a label is salvaged, so a truncated answer still yields its first objects."""
     t = text.strip()
     s, e = t.find("{"), t.rfind("}")
-    if s < 0 or e < s:
-        return None
-    try:
-        return json.loads(t[s:e + 1])
-    except Exception:
-        return None
+    js = None
+    if s >= 0 and e > s:
+        try:
+            js = json.loads(t[s:e + 1])
+        except Exception:
+            js = None
+    objs = []
+    if js is not None and isinstance(js.get("objects"), list):
+        cand = [o for o in js["objects"] if isinstance(o, dict)]
+        risk, evid = js.get("risk"), js.get("evidence")
+        strict = True
+    else:
+        cand = []
+        for m in re.finditer(r"\{[^{}]*\}", t):
+            try:
+                o = json.loads(m.group(0))
+            except Exception:
+                continue
+            if isinstance(o, dict) and "label" in o:
+                cand.append(o)
+        risk, evid = None, None   # per-object fields can be mistaken for the frame-level ones, so leave them empty
+        strict = False
+    for o in cand:
+        if "label" not in o:
+            continue
+        rec = {"label": str(o.get("label", "")), "where": str(o.get("where", ""))}
+        bb = o.get("bbox_2d")
+        if isinstance(bb, list) and len(bb) == 4 and all(isinstance(v, (int, float)) for v in bb):
+            rec["bbox_rel1000"] = bb
+        objs.append(rec)
+    return objs, risk, evid, strict
 
 
 def sync(vlm):
@@ -128,9 +159,8 @@ def main():
     ap.add_argument("--prompt", choices=["rubric", "plain"], default="rubric")
     ap.add_argument("--max-side", type=int, default=896, help="longest image side sent to the model")
     ap.add_argument("--no-debias", action="store_true", help="ask options in one order only")
-    ap.add_argument("--max-new-tokens", type=int, default=400)
+    ap.add_argument("--max-new-tokens", type=int, default=500)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--debug-overlays", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -152,7 +182,7 @@ def main():
     n_opts = 4
     orders = [list(range(n_opts))] + ([] if a.no_debias else [list(reversed(range(n_opts)))])
     labels = LABELS if a.task == "risk" else VIS
-    times, overlays = [], 0
+    times = []
     with open(outp, "a") as fh:
         for k, r in enumerate(todo, 1):
             img = Image.open(resolve(r["front_image"], root)).convert("RGB")
@@ -173,24 +203,9 @@ def main():
                        "probs_by_order": per_order, "n_tokens": ntok}
             else:
                 raw = vlm.generate(small, DESCRIBE, a.max_new_tokens)
-                js = parse_json(raw)
-                objs = []
-                if js and isinstance(js.get("objects"), list):
-                    for o in js["objects"]:
-                        bb = o.get("bbox_2d") if isinstance(o, dict) else None
-                        if isinstance(bb, list) and len(bb) == 4 and all(isinstance(v, (int, float)) for v in bb):
-                            x1, y1, x2, y2 = bb
-                            objs.append({"label": str(o.get("label", "")),
-                                         "bbox_px": [x1 / 1000 * W, y1 / 1000 * H, x2 / 1000 * W, y2 / 1000 * H]})
-                rec = {"id": r["pilot_id"], "raw": raw, "parse_ok": js is not None, "objects": objs,
-                       "risk": (js or {}).get("risk"), "evidence": (js or {}).get("evidence"), "size": [W, H]}
-                if overlays < a.debug_overlays:
-                    ov = img.copy(); d = ImageDraw.Draw(ov)
-                    for o in objs:
-                        d.rectangle(o["bbox_px"], outline=(255, 60, 60), width=3)
-                        d.text((o["bbox_px"][0] + 3, max(o["bbox_px"][1] - 12, 0)), o["label"], fill=(255, 255, 0))
-                    (outdir / "overlays").mkdir(exist_ok=True)
-                    ov.save(outdir / "overlays" / f"{r['pilot_id']}.jpg"); overlays += 1
+                objs, risk, evid, strict = parse_objects(raw)
+                rec = {"id": r["pilot_id"], "raw": raw, "parse_ok": strict, "salvaged": (not strict) and len(objs) > 0,
+                       "n_objects": len(objs), "objects": objs, "risk": risk, "evidence": evid, "size": [W, H]}
             sync(vlm)
             rec["seconds"] = round(time.time() - t0, 3)
             rec["model"] = a.model

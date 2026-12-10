@@ -160,7 +160,7 @@ def main():
     ap.add_argument("--json", required=True)
     ap.add_argument("--root", required=True)
     ap.add_argument("--roles-csv", required=True)
-    ap.add_argument("--role", required=True, choices=["dev", "cal", "test"])
+    ap.add_argument("--role", required=True, choices=["dev", "cal", "test", "pool"])
     ap.add_argument("--n", type=int, required=True)
     ap.add_argument("--per-log-cap", type=int, default=25)
     ap.add_argument("--per-scene-cap", type=int, default=2)
