@@ -1,0 +1,24 @@
+pilot_id,group,donald,magdalene,donald_vis,magdalene_vis,consensus_label,consensus_vis,bullet_cited,rule_gap,unboxed_object_visible,notes
+D006,static_only,moderate,moderate,clear,slight,moderate,slight,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,visibility_grade,no,
+D011,static_only,moderate,moderate,clear,slight,moderate,slight,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,visibility_grade,yes,some cars are not marked in red box
+D012,vru,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,yes,some cars are not marked with red box
+D013,vru,moderate,moderate,clear,slight,moderate,slight,"moderate -  a vehicle close beside the corridor at near range, whether parked or not",visibility_grade,no,
+D014,no_objects,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,yes,cars are not marked with red box
+D016,no_objects,moderate,low,none,none,moderate,none,"moderate - a vehicle close beside the corridor at near range, whether parked or not",other,yes,the scene is a parking lot. Cars are parked on the left and right side of the image and cars are not marked with red box
+D020,static_only,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,yes,pedestrian and car not marked with red box
+D029,static_only,moderate,low,slight,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,no,
+D030,vru,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,yes,cars are not marked with red box
+D035,vru,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,no,
+D044,vehicle_only,moderate,low,clear,slight,moderate,slight,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,"visibility_grade, sight_line",no,
+D046,static_only,moderate,low,clear,slight,low,slight,"moderate: visibility is **clear** (night, glare, heavy rain, fog, heavy droplets), even with no actor,",visibility_grade,yes,"many cars at a distance are not marked with red box. since visibility is slight, we can go with low for this image"
+D047,vru,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,no,
+D049,static_only,moderate,low,clear,slight,moderate,clear,"moderate: visibility is **clear** (night, glare, heavy rain, fog, heavy droplets), even with no actor,",visibility_grade,no,
+D051,vru,moderate,low,slight,slight,low,slight,low: Nothing visible calls for more than ordinary caution. Visibility is none or slight.,range_band,no,
+D052,vehicle_only,moderate,low,slight,slight,moderate,slight,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,yes,a car is not marked in red box
+D055,vehicle_only,moderate,moderate,clear,slight,moderate,slight,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,visibility_grade,yes,some cars are not marked in red box
+D056,no_objects,high,moderate,clear,slight,high,clear,high - a pedestrian or cyclist beside the corridor at mid range together with **clear** visibility.,range_band,yes,a car is not marked in red box
+D061,no_objects,moderate,low,slight,slight,moderate,slight,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,no,
+D068,vru,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,no,
+D069,no_objects,moderate,low,none,none,moderate,none,moderate: - the ego vehicle is at or approaching a junction or turn where the view of cross traffic is blocked.,sight_line,no,
+D090,vehicle_only,moderate,high,none,none,moderate,none,"moderate- a vehicle or obstruction overlapping the corridor at mid range,",range_band,no,
+D096,vru,moderate,moderate,clear,slight,moderate,slight,moderate - a vehicle or obstruction overlapping the corridor at mid range,visibility_grade,no,

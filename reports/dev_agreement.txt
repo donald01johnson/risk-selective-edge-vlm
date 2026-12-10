@@ -1,0 +1,69 @@
+=== Labeller A: labels/dev_donald.csv ===
+labelled: 100 | labels: {'moderate': 63, 'high': 10, 'low': 27}
+borderline flags used: 0
+visibility: {'slight': 22, 'none': 45, 'clear': 33}
+A: images over 120s (excluded from timing, may be real deliberation): {'D029': 169.0}
+A: timing over 99 images: total=1018s median=6.8s mean=10.3s p90=18.3s max=73.1s; under 3s: 1
+
+labels by group:
+  no_objects: low=7, moderate=8, high=1, cannot_assess=0
+  static_only: low=3, moderate=11, high=0, cannot_assess=0
+  vehicle_only: low=7, moderate=18, high=5, cannot_assess=0
+  vru: low=10, moderate=26, high=4, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=9, moderate=23, high=3, cannot_assess=0
+  1: low=10, moderate=20, high=3, cannot_assess=0
+  2: low=8, moderate=20, high=4, cannot_assess=0
+
+=== Agreement with labels/dev_magdalene.csv ===
+images labelled by both: 100
+labels B: {'moderate': 47, 'high': 10, 'low': 43} | borderline flags B: 0
+visibility B: {'slight': 30, 'none': 46, 'clear': 24}
+cannot_assess: both=0 only A=0 only B=0
+3-level items: 100 | raw agreement=0.820 | linearly weighted kappa=0.722
+confusion (rows = A, cols = B): ['low', 'moderate', 'high']
+  low       [27, 0, 0]
+  moderate  [16, 46, 1]
+  high      [0, 1, 9]
+two-level differences (review each): []
+one-level differences: 18
+borderline rate A/B: 0/100 0/100
+
+all labels incl. cannot_assess: raw agreement=0.820 | unweighted kappa=0.688
+cannot_assess as yes/no: raw agreement=1.000 | kappa=nan | uses A=0 B=0
+(the 3-level kappa above excludes every frame where either labeller used cannot_assess)
+
+visibility (100 frames): raw agreement=0.900 | linearly weighted kappa=0.890
+visibility confusion (rows = A, cols = B): ['none', 'slight', 'clear', 'severe']
+  none    [45, 0, 0, 0]
+  slight  [1, 21, 0, 0]
+  clear   [0, 9, 24, 0]
+  severe  [0, 0, 0, 0]
+visibility differs by 2+ grades: []
+
+frames to review (label or visibility differs):
+  D006 static_only  A=moderate(0) vis=clear B=moderate(0) vis=slight | A:  | B: 
+  D011 static_only  A=moderate(0) vis=clear B=moderate(0) vis=slight | A:  | B: 
+  D012 vru          A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D013 vru          A=moderate(0) vis=clear B=moderate(0) vis=slight | A:  | B: 
+  D014 no_objects   A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D016 no_objects   A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D020 static_only  A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D029 static_only  A=moderate(0) vis=slight B=low(0) vis=none | A:  | B: 
+  D030 vru          A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D035 vru          A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D044 vehicle_only A=moderate(0) vis=clear B=low(0) vis=slight | A:  | B: 
+  D046 static_only  A=moderate(0) vis=clear B=low(0) vis=slight | A:  | B: 
+  D047 vru          A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D049 static_only  A=moderate(0) vis=clear B=low(0) vis=slight | A:  | B: 
+  D051 vru          A=moderate(0) vis=slight B=low(0) vis=slight | A:  | B: 
+  D052 vehicle_only A=moderate(0) vis=slight B=low(0) vis=slight | A:  | B: 
+  D055 vehicle_only A=moderate(0) vis=clear B=moderate(0) vis=slight | A:  | B: 
+  D056 no_objects   A=high(0) vis=clear B=moderate(0) vis=slight | A:  | B: 
+  D061 no_objects   A=moderate(0) vis=slight B=low(0) vis=slight | A:  | B: 
+  D068 vru          A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D069 no_objects   A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  D090 vehicle_only A=moderate(0) vis=none B=high(0) vis=none | A:  | B: 
+  D096 vru          A=moderate(0) vis=clear B=moderate(0) vis=slight | A:  | B: 
+B: timing over 100 images: total=824s median=5.2s mean=8.2s p90=14.5s max=53.2s; under 3s: 12
