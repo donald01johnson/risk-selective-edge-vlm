@@ -1,0 +1,10 @@
+outputs/dev_2b_rubric/score_visibility.jsonl: 100 scored frames with a none/slight/clear truth label (0 other-truth frames excluded)
+accuracy 0.380 (95% 0.290-0.480) | majority-class baseline 0.460
+linearly weighted kappa 0.115 (95% -0.014-0.244) | ordinal MAE 0.940
+NLL 1.141 | Brier 0.774 | ECE 0.338
+confusion (rows truth, cols prediction): ['none', 'slight', 'clear']
+  none      [16, 0, 30] recall 0.35 precision 0.80
+  slight    [2, 5, 21] recall 0.18 precision 0.42
+  clear     [2, 7, 17] recall 0.65 precision 0.25
+macro-F1 0.366 | prediction mix {'slight': 12, 'none': 20, 'clear': 68}
+latency per frame (all option orders): median 0.28s

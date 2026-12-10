@@ -9,3 +9,5 @@ models/
 *.safetensors
 *.ckpt
 .env
+outputs/*/overlays/
+outputs/*/overlays/
