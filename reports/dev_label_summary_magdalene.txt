@@ -1,0 +1,16 @@
+=== Labeller A: labels/dev_magdalene.csv ===
+labelled: 100 | labels: {'moderate': 47, 'high': 10, 'low': 43}
+borderline flags used: 0
+visibility: {'slight': 30, 'none': 46, 'clear': 24}
+A: timing over 100 images: total=824s median=5.2s mean=8.2s p90=14.5s max=53.2s; under 3s: 12
+
+labels by group:
+  no_objects: low=11, moderate=5, high=0, cannot_assess=0
+  static_only: low=7, moderate=7, high=0, cannot_assess=0
+  vehicle_only: low=9, moderate=15, high=6, cannot_assess=0
+  vru: low=16, moderate=20, high=4, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=11, moderate=20, high=4, cannot_assess=0
+  1: low=16, moderate=14, high=3, cannot_assess=0
+  2: low=16, moderate=13, high=3, cannot_assess=0
