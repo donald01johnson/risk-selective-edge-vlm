@@ -1,0 +1,14 @@
+outputs/dev_4b_rubric/score_risk.jsonl: 100 scored frames with a low/moderate/high truth label (0 other-truth frames excluded)
+accuracy 0.680 (95% 0.580-0.770) | majority-class baseline 0.610
+linearly weighted kappa 0.372 (95% 0.190-0.543) | ordinal MAE 0.330
+NLL 1.111 | Brier 0.478 | ECE 0.148
+confusion (rows truth, cols prediction): ['low', 'moderate', 'high']
+  low       [13, 15, 1] recall 0.45 precision 0.68
+  moderate  [6, 52, 3] recall 0.85 precision 0.70
+  high      [0, 7, 3] recall 0.30 precision 0.43
+macro-F1 0.555 | prediction mix {'moderate': 74, 'low': 19, 'high': 7}
+frames where cannot_assess has the highest probability: 0
+accuracy by human visibility grade: {'clear': '0.77 (n=26)', 'none': '0.67 (n=46)', 'slight': '0.61 (n=28)'}
+accuracy by group: {'no_objects': '0.50 (n=16)', 'static_only': '0.64 (n=14)', 'vehicle_only': '0.67 (n=30)', 'vru': '0.78 (n=40)'}
+latency per frame (all option orders): median 0.58s
+predictions -> outputs/dev_4b_rubric/preds_risk.csv

@@ -11,3 +11,4 @@ models/
 .env
 outputs/*/overlays/
 outputs/*/overlays/
+outputs/**/features_risk.npz
