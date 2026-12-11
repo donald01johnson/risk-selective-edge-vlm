@@ -1,0 +1,14 @@
+calibration: 496 frames, 41 high | evaluation: 100 frames, 10 high
+
+alpha = 0.05: calibrated alert threshold p(high) >= 0.007 (target recall 0.95)
+  conformal alert                alerts  85 (0.85) | high caught 10/10 (recall 1.00) | false alerts 75/90 (0.83) | alert precision 0.12
+
+alpha = 0.1: calibrated alert threshold p(high) >= 0.016 (target recall 0.90)
+  conformal alert                alerts  74 (0.74) | high caught 10/10 (recall 1.00) | false alerts 64/90 (0.71) | alert precision 0.14
+
+alpha = 0.2: calibrated alert threshold p(high) >= 0.060 (target recall 0.80)
+  conformal alert                alerts  41 (0.41) | high caught 9/10 (recall 0.90) | false alerts 32/90 (0.36) | alert precision 0.22
+
+naive rules
+  p(high) >= 0.5                 alerts   3 (0.03) | high caught 3/10 (recall 0.30) | false alerts 0/90 (0.00) | alert precision 1.00
+  high is the top class          alerts   3 (0.03) | high caught 3/10 (recall 0.30) | false alerts 0/90 (0.00) | alert precision 1.00

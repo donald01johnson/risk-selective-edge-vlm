@@ -1,0 +1,25 @@
+calibration frames 199 (high 20) | evaluation frames 100 (high 10)
+
+alpha = 0.05 (target coverage 0.95)
+  LAC (marginal)               coverage 0.910 (low 0.90 mod 0.97 high 0.60) | set sizes {0: 0, 1: 31, 2: 68, 3: 1} | accepted 0.31 | accuracy on accepted 0.839 | true-high: correct 0 wrong 1 abstain 9 of 10
+  LAC class-conditional        coverage 0.930 (low 0.90 mod 0.93 high 1.00) | set sizes {0: 0, 1: 17, 2: 53, 3: 30} | accepted 0.17 | accuracy on accepted 0.882 | true-high: correct 1 wrong 0 abstain 9 of 10
+  always answer                accuracy 0.730 | accepted 1.00 | true-high: correct 3 wrong 7 abstain 0 of 10
+  confidence threshold         tau 0.806 | accepted 0.26 | accuracy on accepted 0.769 | true-high: correct 1 wrong 1 abstain 8 of 10
+
+alpha = 0.1 (target coverage 0.90)
+  LAC (marginal)               coverage 0.890 (low 0.90 mod 0.93 high 0.60) | set sizes {0: 0, 1: 56, 2: 44, 3: 0} | accepted 0.56 | accuracy on accepted 0.821 | true-high: correct 1 wrong 3 abstain 6 of 10
+  LAC class-conditional        coverage 0.880 (low 0.79 mod 0.92 high 0.90) | set sizes {0: 0, 1: 44, 2: 56, 3: 0} | accepted 0.44 | accuracy on accepted 0.773 | true-high: correct 1 wrong 1 abstain 8 of 10
+  always answer                accuracy 0.730 | accepted 1.00 | true-high: correct 3 wrong 7 abstain 0 of 10
+  confidence threshold         tau 0.711 | accepted 0.52 | accuracy on accepted 0.769 | true-high: correct 1 wrong 4 abstain 5 of 10
+
+alpha = 0.2 (target coverage 0.80)
+  LAC (marginal)               coverage 0.780 (low 0.69 mod 0.89 high 0.40) | set sizes {0: 0, 1: 86, 2: 14, 3: 0} | accepted 0.86 | accuracy on accepted 0.744 | true-high: correct 1 wrong 6 abstain 3 of 10
+  LAC class-conditional        coverage 0.830 (low 0.69 mod 0.89 high 0.90) | set sizes {0: 0, 1: 66, 2: 34, 3: 0} | accepted 0.66 | accuracy on accepted 0.773 | true-high: correct 1 wrong 1 abstain 8 of 10
+  always answer                accuracy 0.730 | accepted 1.00 | true-high: correct 3 wrong 7 abstain 0 of 10
+  confidence threshold         tau 0.597 | accepted 0.85 | accuracy on accepted 0.753 | true-high: correct 1 wrong 6 abstain 3 of 10
+
+risk-coverage on the evaluation set (answer the most confident frames first):
+  coverage 1.0: accuracy 0.730
+  coverage 0.8: accuracy 0.762
+  coverage 0.6: accuracy 0.750
+  coverage 0.4: accuracy 0.850

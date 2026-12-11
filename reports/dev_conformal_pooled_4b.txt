@@ -1,0 +1,19 @@
+calibration frames 496 (high 41) | evaluation frames 100 (high 10)
+
+alpha = 0.1 (target coverage 0.90)
+  LAC (marginal)               coverage 0.890 (low 0.90 mod 0.93 high 0.60) | set sizes {0: 0, 1: 54, 2: 46, 3: 0} | accepted 0.54 | accuracy on accepted 0.815 | true-high: correct 1 wrong 3 abstain 6 of 10
+  LAC class-conditional        coverage 0.910 (low 0.86 mod 0.92 high 1.00) | set sizes {0: 0, 1: 19, 2: 58, 3: 23} | accepted 0.19 | accuracy on accepted 0.842 | true-high: correct 1 wrong 0 abstain 9 of 10
+  always answer                accuracy 0.730 | accepted 1.00 | true-high: correct 3 wrong 7 abstain 0 of 10
+  confidence threshold         tau 0.782 | accepted 0.33 | accuracy on accepted 0.818 | true-high: correct 1 wrong 1 abstain 8 of 10
+
+alpha = 0.2 (target coverage 0.80)
+  LAC (marginal)               coverage 0.820 (low 0.76 mod 0.92 high 0.40) | set sizes {0: 0, 1: 80, 2: 20, 3: 0} | accepted 0.80 | accuracy on accepted 0.775 | true-high: correct 1 wrong 6 abstain 3 of 10
+  LAC class-conditional        coverage 0.830 (low 0.69 mod 0.89 high 0.90) | set sizes {0: 0, 1: 53, 2: 47, 3: 0} | accepted 0.53 | accuracy on accepted 0.717 | true-high: correct 1 wrong 1 abstain 8 of 10
+  always answer                accuracy 0.730 | accepted 1.00 | true-high: correct 3 wrong 7 abstain 0 of 10
+  confidence threshold         tau 0.632 | accepted 0.73 | accuracy on accepted 0.781 | true-high: correct 1 wrong 6 abstain 3 of 10
+
+risk-coverage on the evaluation set (answer the most confident frames first):
+  coverage 1.0: accuracy 0.730
+  coverage 0.8: accuracy 0.762
+  coverage 0.6: accuracy 0.750
+  coverage 0.4: accuracy 0.850

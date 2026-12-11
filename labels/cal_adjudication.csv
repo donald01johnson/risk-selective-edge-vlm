@@ -1,0 +1,11 @@
+pilot_id,group,donald,magdalene,donald_vis,magdalene_vis,consensus_label,consensus_vis,bullet_cited,rule_gap,unboxed_object_visible,notes
+C013,no_objects,moderate,low,none,none,moderate,none,a vehicle or obstruction overlapping the corridor at mid range,range_band,No,there is a toll booth boom barrier in mid range which is obstruction in mid range
+C032,vru,high,moderate,none,none,high,none,a pedestrian or cyclist in the corridor or at its edge at near or mid range,range_band,No,
+C038,vehicle_only,moderate,low,none,none,low,none,Nothing visible calls for more than ordinary caution. Visibility is none or slight.,other,Yes,A car is not marked with red box
+C067,vru,low,moderate,none,none,moderate,none,"a vehicle close beside the corridor at near range, whether parked or not",range_band,No,
+C109,static_only,moderate,low,none,none,moderate,none,"a vehicle close beside the corridor at near range, whether parked or not",range_band,Yes,Parked cars are not marked with red box
+C111,vru,moderate,low,none,none,moderate,none,a pedestrian or cyclist beside the corridor at mid range,range_band,Yes,Some pedestrians are not marked with red box
+C145,vru,moderate,moderate,none,slight,moderate,slight,"Some degradation (a few droplets, mild dimness) but distant road users are still easy to distinguish",visibility_grade,No,
+C159,vehicle_only,moderate,low,slight,slight,moderate,slight,a vehicle or obstruction overlapping the corridor at mid range,range_band,No,
+C171,static_only,moderate,low,slight,none,moderate,slight,"a vehicle close beside the corridor at near range, whether parked or not","range_band, visibility_grade",Yes,Some vehicles are not marked with red box
+C196,vehicle_only,moderate,low,none,none,moderate,none,"a vehicle close beside the corridor at near range, whether parked or not",range_band,Yes,A car is not marked with red box
