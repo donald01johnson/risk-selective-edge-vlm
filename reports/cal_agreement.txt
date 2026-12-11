@@ -1,0 +1,57 @@
+=== Labeller A: labels/cal_donald.csv ===
+labelled: 200 | labels: {'high': 20, 'moderate': 81, 'low': 98, 'cannot_assess': 1}
+borderline flags used: 0
+visibility: {'none': 165, 'clear': 17, 'slight': 18}
+A: images over 120s (excluded from timing, may be real deliberation): {'C020': 205.5}
+A: timing over 199 images: total=1387s median=3.1s mean=7.0s p90=14.2s max=108.0s; under 3s: 90
+notes: {'C020': 'the corridor is directly onto the pathway and cannot tell if any road user is there or not'}
+
+labels by group:
+  no_objects: low=19, moderate=11, high=1, cannot_assess=1
+  static_only: low=19, moderate=9, high=0, cannot_assess=0
+  vehicle_only: low=24, moderate=29, high=7, cannot_assess=0
+  vru: low=36, moderate=32, high=12, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=16, moderate=32, high=10, cannot_assess=0
+  1: low=30, moderate=29, high=10, cannot_assess=0
+  2: low=52, moderate=20, high=0, cannot_assess=1
+
+=== Agreement with labels/cal_magdalene.csv ===
+images labelled by both: 200
+labels B: {'high': 19, 'moderate': 76, 'low': 104, 'cannot_assess': 1} | borderline flags B: 0
+visibility B: {'none': 165, 'clear': 17, 'slight': 18}
+cannot_assess: both=1 only A=0 only B=0
+3-level items: 199 | raw agreement=0.955 | linearly weighted kappa=0.933
+confusion (rows = A, cols = B): ['low', 'moderate', 'high']
+  low       [97, 1, 0]
+  moderate  [7, 74, 0]
+  high      [0, 1, 19]
+two-level differences (review each): []
+one-level differences: 9
+borderline rate A/B: 0/199 0/199
+
+all labels incl. cannot_assess: raw agreement=0.955 | unweighted kappa=0.923
+cannot_assess as yes/no: raw agreement=1.000 | kappa=1.000 | uses A=1 B=1
+(the 3-level kappa above excludes every frame where either labeller used cannot_assess)
+
+visibility (200 frames): raw agreement=0.990 | linearly weighted kappa=0.977
+visibility confusion (rows = A, cols = B): ['none', 'slight', 'clear', 'severe']
+  none    [164, 1, 0, 0]
+  slight  [1, 17, 0, 0]
+  clear   [0, 0, 17, 0]
+  severe  [0, 0, 0, 0]
+visibility differs by 2+ grades: []
+
+frames to review (label or visibility differs):
+  C013 no_objects   A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  C032 vru          A=high(0) vis=none B=moderate(0) vis=none | A:  | B: 
+  C038 vehicle_only A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  C067 vru          A=low(0) vis=none B=moderate(0) vis=none | A:  | B: 
+  C109 static_only  A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  C111 vru          A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+  C145 vru          A=moderate(0) vis=none B=moderate(0) vis=slight | A:  | B: 
+  C159 vehicle_only A=moderate(0) vis=slight B=low(0) vis=slight | A:  | B: 
+  C171 static_only  A=moderate(0) vis=slight B=low(0) vis=none | A:  | B: 
+  C196 vehicle_only A=moderate(0) vis=none B=low(0) vis=none | A:  | B: 
+B: timing over 200 images: total=892s median=2.2s mean=4.5s p90=10.2s max=59.8s; under 3s: 128
