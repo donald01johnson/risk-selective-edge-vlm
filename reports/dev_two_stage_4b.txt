@@ -1,0 +1,23 @@
+calibration 496 frames (41 high) | evaluation 100 frames (10 high)
+AUROC of p(high) for high vs not-high: evaluation 0.896 | calibration 0.880
+always answer: accuracy 0.730 | true-high answered correctly 3, silent miss 7 of 10
+
+alpha_h 0.1 (alert if p(high) >= 0.016), alpha_m 0.1 (set threshold from 269 non-alert calibration frames)
+  escalate 0.74 | abstain 0.08 | answer 0.18 | accuracy on answered 0.833
+  true-high frames: escalated 10, abstained 0, answered as low/moderate (silent miss) 0 of 10
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.768): answer 0.37 | accuracy on answered 0.838 | silent high misses 1 of 10
+
+alpha_h 0.1 (alert if p(high) >= 0.016), alpha_m 0.2 (set threshold from 269 non-alert calibration frames)
+  escalate 0.74 | abstain 0.03 | answer 0.23 | accuracy on answered 0.739
+  true-high frames: escalated 10, abstained 0, answered as low/moderate (silent miss) 0 of 10
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.703): answer 0.53 | accuracy on answered 0.774 | silent high misses 4 of 10
+
+alpha_h 0.2 (alert if p(high) >= 0.060), alpha_m 0.1 (set threshold from 363 non-alert calibration frames)
+  escalate 0.41 | abstain 0.26 | answer 0.33 | accuracy on answered 0.727
+  true-high frames: escalated 9, abstained 0, answered as low/moderate (silent miss) 1 of 10
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.731): answer 0.48 | accuracy on answered 0.812 | silent high misses 1 of 10
+
+alpha_h 0.2 (alert if p(high) >= 0.060), alpha_m 0.2 (set threshold from 363 non-alert calibration frames)
+  escalate 0.41 | abstain 0.09 | answer 0.50 | accuracy on answered 0.660
+  true-high frames: escalated 9, abstained 0, answered as low/moderate (silent miss) 1 of 10
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.649): answer 0.65 | accuracy on answered 0.769 | silent high misses 6 of 10
