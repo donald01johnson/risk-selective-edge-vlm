@@ -1,0 +1,11 @@
+167 frames (36 high) in 12 logs; 4000 bootstrap draws over logs; restricted to brightness_tertile=0,1
+
+model    |          accuracy          |       weighted kappa       |       AUROC p(high)       
+p2b      |   0.731 (0.570 to 0.865)   |   0.606 (0.354 to 0.796)   |   0.835 (0.716 to 0.948)  
+p4b      |   0.683 (0.575 to 0.755)   |   0.575 (0.400 to 0.664)   |   0.944 (0.912 to 0.975)  
+bright   |   0.431 (0.298 to 0.556)   |  0.044 (-0.178 to 0.257)   |   0.525 (0.359 to 0.635)  
+
+paired differences (first minus second), 95% interval over logs
+  p2b - bright: accuracy +0.299 (+0.117 to +0.440) | kappa +0.562 (+0.296 to +0.811) | AUROC +0.310 (+0.145 to +0.540)
+  p4b - bright: accuracy +0.251 (+0.090 to +0.395) | kappa +0.531 (+0.249 to +0.780) | AUROC +0.419 (+0.316 to +0.590)
+  p4b - p2b: accuracy -0.048 (-0.157 to +0.060) | kappa -0.031 (-0.225 to +0.162) | AUROC +0.109 (+0.001 to +0.226)

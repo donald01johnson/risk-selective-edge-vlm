@@ -41,9 +41,15 @@ def main():
     ap.add_argument("--score", action="append", required=True, help="name=path")
     ap.add_argument("--diff", action="append", default=[], help="a-b")
     ap.add_argument("--boot", type=int, default=4000); ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--where", default="", help="manifest column=value[,value] to restrict the frames, e.g. brightness_tertile=0,1")
     a = ap.parse_args()
     lab = {r["pilot_id"]: r["label"] for r in csv.DictReader(open(a.labels, newline=""))}
-    logs = {r["pilot_id"]: r["log_id"] for r in csv.DictReader(open(a.manifest, newline=""))}
+    mrows = list(csv.DictReader(open(a.manifest, newline="")))
+    logs = {r["pilot_id"]: r["log_id"] for r in mrows}
+    if a.where:
+        col, vals = a.where.split("=", 1); vals = set(vals.split(","))
+        keep = {r["pilot_id"] for r in mrows if r[col] in vals}
+        lab = {i: v for i, v in lab.items() if i in keep}
     S = {}
     for spec in a.score:
         name, path = spec.split("=", 1)
@@ -57,7 +63,8 @@ def main():
     y = np.array([CL.index(lab[i]) for i in ids]); lg = np.array([logs[i] for i in ids])
     P = {n: np.array([d[i] for i in ids]) for n, d in S.items()}
     ulogs = sorted(set(lg)); by = {u: np.where(lg == u)[0] for u in ulogs}
-    print(f"{len(ids)} frames ({int((y == 2).sum())} high) in {len(ulogs)} logs; {a.boot} bootstrap draws over logs")
+    print(f"{len(ids)} frames ({int((y == 2).sum())} high) in {len(ulogs)} logs; {a.boot} bootstrap draws over logs"
+          + (f"; restricted to {a.where}" if a.where else ""))
     rng = np.random.default_rng(a.seed)
     names = list(P)
     pt = {n: metrics(P[n], y, np.arange(len(y))) for n in names}
