@@ -1,0 +1,48 @@
+=== Labeller A: labels/recheck_reference.csv ===
+labelled: 60 | labels: {'high': 20, 'moderate': 20, 'low': 20}
+borderline flags used: 0
+visibility: {'none': 41, 'slight': 6, 'clear': 13}
+A: timing over 60 images: total=0s median=0.0s mean=0.0s p90=0.0s max=0.0s; under 3s: 60
+
+labels by group:
+  no_objects: low=5, moderate=1, high=0, cannot_assess=0
+  static_only: low=4, moderate=2, high=0, cannot_assess=0
+  vehicle_only: low=5, moderate=10, high=10, cannot_assess=0
+  vru: low=6, moderate=7, high=10, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=6, moderate=9, high=8, cannot_assess=0
+  1: low=9, moderate=7, high=12, cannot_assess=0
+  2: low=5, moderate=4, high=0, cannot_assess=0
+
+=== Agreement with labels/recheck_magdalene.csv ===
+images labelled by both: 60
+labels B: {'high': 19, 'moderate': 22, 'low': 19} | borderline flags B: 0
+visibility B: {'none': 41, 'slight': 6, 'clear': 13}
+cannot_assess: both=0 only A=0 only B=0
+3-level items: 60 | raw agreement=0.967 | linearly weighted kappa=0.962
+confusion (rows = A, cols = B): ['low', 'moderate', 'high']
+  low       [19, 1, 0]
+  moderate  [0, 20, 0]
+  high      [0, 1, 19]
+two-level differences (review each): []
+one-level differences: 2
+borderline rate A/B: 0/60 0/60
+
+all labels incl. cannot_assess: raw agreement=0.967 | unweighted kappa=0.950
+cannot_assess as yes/no: raw agreement=1.000 | kappa=nan | uses A=0 B=0
+(the 3-level kappa above excludes every frame where either labeller used cannot_assess)
+
+visibility (60 frames): raw agreement=1.000 | linearly weighted kappa=1.000
+visibility confusion (rows = A, cols = B): ['none', 'slight', 'clear', 'severe']
+  none    [41, 0, 0, 0]
+  slight  [0, 6, 0, 0]
+  clear   [0, 0, 13, 0]
+  severe  [0, 0, 0, 0]
+visibility differs by 2+ grades: []
+
+frames to review (label or visibility differs):
+  V050 vru          A=high(0) vis=none B=moderate(0) vis=none | A:  | B: 
+  V059 vehicle_only A=low(0) vis=slight B=moderate(0) vis=slight | A:  | B: 
+B: images over 120s (excluded from timing, may be real deliberation): {'V042': 172.6}
+B: timing over 59 images: total=703s median=3.7s mean=11.9s p90=26.7s max=112.4s; under 3s: 25
