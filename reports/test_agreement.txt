@@ -1,0 +1,48 @@
+=== Labeller A: labels/test_donald.csv ===
+labelled: 250 | labels: {'moderate': 88, 'low': 122, 'high': 37, 'cannot_assess': 3}
+borderline flags used: 0
+visibility: {'slight': 28, 'none': 190, 'clear': 31, 'severe': 1}
+A: images over 120s (excluded from timing, may be real deliberation): {'T017': 168.3, 'T051': 267.0, 'T151': 130.0, 'T216': 289.0}
+A: timing over 246 images: total=2141s median=3.7s mean=8.7s p90=15.8s max=111.7s; under 3s: 97
+notes: {'T064': 'the corridor is onto the pavement. cannot tell anything about road user', 'T215': 'too dark', 'T231': 'corridor is on pavement and wall. cannot tell about road actors'}
+
+labels by group:
+  no_objects: low=29, moderate=10, high=0, cannot_assess=1
+  static_only: low=24, moderate=9, high=0, cannot_assess=2
+  vehicle_only: low=31, moderate=35, high=17, cannot_assess=0
+  vru: low=38, moderate=34, high=20, cannot_assess=0
+
+labels by brightness tertile (0=darkest):
+  0: low=32, moderate=30, high=18, cannot_assess=2
+  1: low=38, moderate=31, high=18, cannot_assess=0
+  2: low=52, moderate=27, high=1, cannot_assess=1
+
+=== Agreement with labels/test_magdalene.csv ===
+images labelled by both: 250
+labels B: {'moderate': 88, 'low': 122, 'high': 37, 'cannot_assess': 3} | borderline flags B: 0
+visibility B: {'slight': 28, 'none': 190, 'clear': 31, 'severe': 1}
+cannot_assess: both=3 only A=0 only B=0
+3-level items: 247 | raw agreement=1.000 | linearly weighted kappa=1.000
+confusion (rows = A, cols = B): ['low', 'moderate', 'high']
+  low       [122, 0, 0]
+  moderate  [0, 88, 0]
+  high      [0, 0, 37]
+two-level differences (review each): []
+one-level differences: 0
+borderline rate A/B: 0/247 0/247
+
+all labels incl. cannot_assess: raw agreement=1.000 | unweighted kappa=1.000
+cannot_assess as yes/no: raw agreement=1.000 | kappa=1.000 | uses A=3 B=3
+(the 3-level kappa above excludes every frame where either labeller used cannot_assess)
+
+visibility (250 frames): raw agreement=1.000 | linearly weighted kappa=1.000
+visibility confusion (rows = A, cols = B): ['none', 'slight', 'clear', 'severe']
+  none    [190, 0, 0, 0]
+  slight  [0, 28, 0, 0]
+  clear   [0, 0, 31, 0]
+  severe  [0, 0, 0, 1]
+visibility differs by 2+ grades: []
+
+frames to review (label or visibility differs):
+B: images over 120s (excluded from timing, may be real deliberation): {'T122': 244.6, 'T167': 191.5, 'T177': 132.4, 'T201': 148.7, 'T232': 216.7}
+B: timing over 245 images: total=1590s median=2.8s mean=6.5s p90=13.2s max=117.5s; under 3s: 127
