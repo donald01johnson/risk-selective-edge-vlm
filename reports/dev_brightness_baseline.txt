@@ -1,0 +1,13 @@
+outputs/brightness_baseline/dev_score_risk.jsonl: 100 scored frames with a low/moderate/high truth label (0 other-truth frames excluded)
+accuracy 0.400 (95% 0.310-0.500) | majority-class baseline 0.610
+linearly weighted kappa 0.035 (95% -0.074-0.135) | ordinal MAE 0.680
+NLL 0.976 | Brier 0.598 | ECE 0.182
+confusion (rows truth, cols prediction): ['low', 'moderate', 'high']
+  low       [23, 6, 0] recall 0.79 precision 0.31
+  moderate  [44, 17, 0] recall 0.28 precision 0.68
+  high      [8, 2, 0] recall 0.00 precision 0.00
+macro-F1 0.279 | prediction mix {'low': 75, 'moderate': 25}
+frames where cannot_assess has the highest probability: 0
+accuracy by human visibility grade: {'clear': '0.42 (n=26)', 'none': '0.39 (n=46)', 'slight': '0.39 (n=28)'}
+accuracy by group: {'no_objects': '0.38 (n=16)', 'static_only': '0.36 (n=14)', 'vehicle_only': '0.50 (n=30)', 'vru': '0.35 (n=40)'}
+latency per frame (all option orders): median 0.00s

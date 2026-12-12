@@ -1,0 +1,25 @@
+calibration frames 496 (high 41) | evaluation frames 247 (high 37)
+
+alpha = 0.05 (target coverage 0.95)
+  LAC (marginal)               coverage 0.955 (low 0.94 mod 0.98 high 0.95) | set sizes {0: 0, 1: 61, 2: 168, 3: 18} | accepted 0.25 | accuracy on accepted 0.869 | true-high: correct 0 wrong 1 abstain 36 of 37
+  LAC class-conditional        coverage 0.927 (low 0.88 mod 0.97 high 1.00) | set sizes {0: 0, 1: 43, 2: 124, 3: 80} | accepted 0.17 | accuracy on accepted 0.953 | true-high: correct 0 wrong 0 abstain 37 of 37
+  always answer                accuracy 0.684 | accepted 1.00 | true-high: correct 14 wrong 23 abstain 0 of 37
+  confidence threshold         tau 0.848 | accepted 0.19 | accuracy on accepted 0.938 | true-high: correct 0 wrong 0 abstain 37 of 37
+
+alpha = 0.1 (target coverage 0.90)
+  LAC (marginal)               coverage 0.899 (low 0.88 mod 0.97 high 0.81) | set sizes {0: 0, 1: 110, 2: 134, 3: 3} | accepted 0.45 | accuracy on accepted 0.800 | true-high: correct 1 wrong 6 abstain 30 of 37
+  LAC class-conditional        coverage 0.903 (low 0.83 mod 0.97 high 1.00) | set sizes {0: 0, 1: 66, 2: 145, 3: 36} | accepted 0.27 | accuracy on accepted 0.939 | true-high: correct 3 wrong 0 abstain 34 of 37
+  always answer                accuracy 0.684 | accepted 1.00 | true-high: correct 14 wrong 23 abstain 0 of 37
+  confidence threshold         tau 0.782 | accepted 0.32 | accuracy on accepted 0.872 | true-high: correct 0 wrong 1 abstain 36 of 37
+
+alpha = 0.2 (target coverage 0.80)
+  LAC (marginal)               coverage 0.810 (low 0.79 mod 0.93 high 0.59) | set sizes {0: 0, 1: 177, 2: 70, 3: 0} | accepted 0.72 | accuracy on accepted 0.746 | true-high: correct 4 wrong 15 abstain 18 of 37
+  LAC class-conditional        coverage 0.814 (low 0.68 mod 0.92 high 1.00) | set sizes {0: 0, 1: 127, 2: 118, 3: 2} | accepted 0.51 | accuracy on accepted 0.740 | true-high: correct 6 wrong 0 abstain 31 of 37
+  always answer                accuracy 0.684 | accepted 1.00 | true-high: correct 14 wrong 23 abstain 0 of 37
+  confidence threshold         tau 0.632 | accepted 0.62 | accuracy on accepted 0.771 | true-high: correct 4 wrong 8 abstain 25 of 37
+
+risk-coverage on the evaluation set (answer the most confident frames first):
+  coverage 1.0: accuracy 0.684
+  coverage 0.8: accuracy 0.732
+  coverage 0.6: accuracy 0.777
+  coverage 0.4: accuracy 0.818

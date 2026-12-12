@@ -1,0 +1,16 @@
+calibration 496 frames (41 high) | evaluation 247 frames (37 high)
+
+alpha_A 0.05, alpha_B 0.05: nominal recall >= 0.90
+  cascade (small, then large)        alert rate 0.66 | high caught 35/37 | false alerts 127/210 (0.60) | precision 0.22 | large model runs on 0.68 of frames
+  small alone, alpha 0.10            alert rate 0.51 | high caught 34/37 | false alerts 91/210 (0.43) | precision 0.27 | large model runs on 0.00 of frames
+  large alone, alpha 0.10            alert rate 0.62 | high caught 37/37 | false alerts 116/210 (0.55) | precision 0.24 | large model runs on 1.00 of frames
+
+alpha_A 0.1, alpha_B 0.1: nominal recall >= 0.81
+  cascade (small, then large)        alert rate 0.44 | high caught 34/37 | false alerts 75/210 (0.36) | precision 0.31 | large model runs on 0.51 of frames
+  small alone, alpha 0.19            alert rate 0.32 | high caught 26/37 | false alerts 53/210 (0.25) | precision 0.33 | large model runs on 0.00 of frames
+  large alone, alpha 0.19            alert rate 0.44 | high caught 37/37 | false alerts 71/210 (0.34) | precision 0.34 | large model runs on 1.00 of frames
+
+alpha_A 0.1, alpha_B 0.05: nominal recall >= 0.85
+  cascade (small, then large)        alert rate 0.50 | high caught 34/37 | false alerts 90/210 (0.43) | precision 0.27 | large model runs on 0.51 of frames
+  small alone, alpha 0.15            alert rate 0.38 | high caught 29/37 | false alerts 66/210 (0.31) | precision 0.31 | large model runs on 0.00 of frames
+  large alone, alpha 0.15            alert rate 0.45 | high caught 37/37 | false alerts 73/210 (0.35) | precision 0.34 | large model runs on 1.00 of frames
