@@ -1,0 +1,25 @@
+  10/100
+  20/100
+  30/100
+  40/100
+  50/100
+  60/100
+  70/100
+  80/100
+  90/100
+  100/100
+
+100 frames | claims 394 | detector IDEA-Research/grounding-dino-base | box>=0.3 omission>=0.35
+frames with >=1 unsupported claim: 38 (0.38) | unsupported claims 48 of 394
+frames with >=1 unclaimed hazard: 50 (0.50) | frames with no claims at all: 33 | of those with an unclaimed hazard: 21
+claims by class (claimed, unsupported): {'pedestrian': (95, 3), 'vehicle': (178, 1), 'traffic_signal': (76, 23), 'obstacle': (41, 21), 'cyclist': (4, 0)}
+
+relation to the risk probe (frames with a low/moderate/high label)
+  unsupported claim  flagged :  38 frames | probe accuracy 0.79 | true highs 4 (probe missed 2)
+  unsupported claim  not flagged:  62 frames | probe accuracy 0.69 | true highs 6 (probe missed 5)
+  unclaimed hazard   flagged :  50 frames | probe accuracy 0.74 | true highs 6 (probe missed 4)
+  unclaimed hazard   not flagged:  50 frames | probe accuracy 0.72 | true highs 4 (probe missed 3)
+  any flag           flagged :  70 frames | probe accuracy 0.74 | true highs 7 (probe missed 5)
+  any flag           not flagged:  30 frames | probe accuracy 0.70 | true highs 3 (probe missed 2)
+
+results.jsonl, grounding_flags.csv and overlays in outputs/grounding_dev
