@@ -1,0 +1,21 @@
+outputs/stack_2b/dev_score_risk.jsonl: 100 scored frames with a low/moderate/high truth label (0 other-truth frames excluded)
+accuracy 0.690 (95% 0.600-0.780) | majority-class baseline 0.610
+linearly weighted kappa 0.495 (95% 0.330-0.647) | ordinal MAE 0.310
+NLL 0.688 | Brier 0.427 | ECE 0.084
+confusion (rows truth, cols prediction): ['low', 'moderate', 'high']
+  low       [22, 7, 0] recall 0.76 precision 0.52
+  moderate  [20, 41, 0] recall 0.67 precision 0.79
+  high      [0, 4, 6] recall 0.60 precision 1.00
+macro-F1 0.698 | prediction mix {'moderate': 52, 'high': 6, 'low': 42}
+frames where cannot_assess has the highest probability: 0
+accuracy by human visibility grade: {'clear': '0.73 (n=26)', 'none': '0.67 (n=46)', 'slight': '0.68 (n=28)'}
+accuracy by group: {'no_objects': '0.62 (n=16)', 'static_only': '0.57 (n=14)', 'vehicle_only': '0.67 (n=30)', 'vru': '0.78 (n=40)'}
+latency per frame (all option orders): median 0.00s
+calibration 496 frames (41 high) | evaluation 100 frames (10 high)
+AUROC of p(high) for high vs not-high: evaluation 0.906 | calibration 0.839
+always answer: accuracy 0.690 | true-high answered correctly 6, silent miss 4 of 10
+
+alpha_h 0.2 (alert if p(high) >= 0.039), alpha_m 0.1 (set threshold from 242 non-alert calibration frames)
+  escalate 0.54 | abstain 0.22 | answer 0.24 | accuracy on answered 0.833
+  true-high frames: escalated 10, abstained 0, answered as low/moderate (silent miss) 0 of 10
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.737): answer 0.30 | accuracy on answered 0.800 | silent high misses 4 of 10
