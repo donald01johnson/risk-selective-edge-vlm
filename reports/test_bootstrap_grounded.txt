@@ -1,0 +1,15 @@
+247 frames (37 high) in 12 logs; 4000 bootstrap draws over logs
+
+model    |          accuracy          |       weighted kappa       |       AUROC p(high)       
+p2b      |   0.676 (0.545 to 0.792)   |   0.506 (0.276 to 0.695)   |   0.844 (0.699 to 0.955)  
+s2b      |   0.741 (0.665 to 0.810)   |   0.633 (0.494 to 0.728)   |   0.976 (0.949 to 0.994)  
+p4b      |   0.684 (0.582 to 0.753)   |   0.548 (0.367 to 0.649)   |   0.952 (0.923 to 0.978)  
+s4b      |   0.745 (0.674 to 0.814)   |   0.647 (0.520 to 0.730)   |   0.981 (0.958 to 0.995)  
+det      |   0.688 (0.558 to 0.805)   |   0.554 (0.392 to 0.703)   |   0.968 (0.939 to 0.993)  
+zs4b     |   0.514 (0.411 to 0.608)   |   0.325 (0.174 to 0.437)   |   0.792 (0.697 to 0.915)  
+
+paired differences (first minus second), 95% interval over logs
+  s2b - p2b: accuracy +0.065 (-0.049 to +0.151) | kappa +0.127 (-0.072 to +0.289) | AUROC +0.132 (+0.024 to +0.277)
+  s4b - p4b: accuracy +0.061 (+0.014 to +0.122) | kappa +0.099 (+0.036 to +0.191) | AUROC +0.029 (+0.007 to +0.051)
+  p4b - det: accuracy -0.004 (-0.163 to +0.159) | kappa -0.005 (-0.240 to +0.204) | AUROC -0.016 (-0.046 to +0.009)
+  det - zs4b: accuracy +0.174 (+0.024 to +0.313) | kappa +0.228 (+0.073 to +0.406) | AUROC +0.177 (+0.061 to +0.266)

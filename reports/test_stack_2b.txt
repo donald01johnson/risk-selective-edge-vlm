@@ -1,0 +1,36 @@
+outputs/stack_2b/test_score_risk.jsonl: 247 scored frames with a low/moderate/high truth label (3 other-truth frames excluded)
+accuracy 0.741 (95% 0.684-0.794) | majority-class baseline 0.494
+linearly weighted kappa 0.633 (95% 0.549-0.711) | ordinal MAE 0.259
+NLL 0.588 | Brier 0.355 | ECE 0.089
+confusion (rows truth, cols prediction): ['low', 'moderate', 'high']
+  low       [93, 29, 0] recall 0.76 precision 0.85
+  moderate  [16, 71, 1] recall 0.81 precision 0.60
+  high      [0, 18, 19] recall 0.51 precision 0.95
+macro-F1 0.720 | prediction mix {'low': 109, 'moderate': 118, 'high': 20}
+frames where cannot_assess has the highest probability: 0
+accuracy by human visibility grade: {'clear': '0.65 (n=31)', 'none': '0.79 (n=188)', 'slight': '0.54 (n=28)'}
+accuracy by group: {'no_objects': '0.85 (n=39)', 'static_only': '0.82 (n=33)', 'vehicle_only': '0.69 (n=83)', 'vru': '0.72 (n=92)'}
+latency per frame (all option orders): median 0.00s
+calibration 496 frames (41 high) | evaluation 247 frames (37 high)
+AUROC of p(high) for high vs not-high: evaluation 0.976 | calibration 0.839
+always answer: accuracy 0.741 | true-high answered correctly 19, silent miss 18 of 37
+
+alpha_h 0.1 (alert if p(high) >= 0.030), alpha_m 0.1 (set threshold from 180 non-alert calibration frames)
+  escalate 0.71 | abstain 0.06 | answer 0.22 | accuracy on answered 0.945
+  true-high frames: escalated 37, abstained 0, answered as low/moderate (silent miss) 0 of 37
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.761): answer 0.28 | accuracy on answered 0.912 | silent high misses 4 of 37
+
+alpha_h 0.1 (alert if p(high) >= 0.030), alpha_m 0.2 (set threshold from 180 non-alert calibration frames)
+  escalate 0.71 | abstain 0.04 | answer 0.25 | accuracy on answered 0.903
+  true-high frames: escalated 37, abstained 0, answered as low/moderate (silent miss) 0 of 37
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.751): answer 0.30 | accuracy on answered 0.905 | silent high misses 5 of 37
+
+alpha_h 0.2 (alert if p(high) >= 0.039), alpha_m 0.1 (set threshold from 242 non-alert calibration frames)
+  escalate 0.55 | abstain 0.16 | answer 0.30 | accuracy on answered 0.904
+  true-high frames: escalated 37, abstained 0, answered as low/moderate (silent miss) 0 of 37
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.737): answer 0.33 | accuracy on answered 0.902 | silent high misses 5 of 37
+
+alpha_h 0.2 (alert if p(high) >= 0.039), alpha_m 0.2 (set threshold from 242 non-alert calibration frames)
+  escalate 0.55 | abstain 0.03 | answer 0.42 | accuracy on answered 0.856
+  true-high frames: escalated 37, abstained 0, answered as low/moderate (silent miss) 0 of 37
+  confidence-threshold baseline at the same non-answer rate on calibration (tau 0.684): answer 0.46 | accuracy on answered 0.885 | silent high misses 6 of 37
