@@ -1,0 +1,21 @@
+scorer     set           n high  AUROC  kappa   acc  alert rate for 90% of highs
+probe_2b   train(oof)  297   21  0.868  0.462 0.694                         0.42
+probe_2b   cal         199   20  0.918  0.586 0.749                         0.23
+probe_2b   dev         100   10  0.888  0.453 0.700                         0.36
+probe_2b   test        247   37  0.844  0.506 0.676                         0.49
+probe_4b   train(oof)  297   21  0.834  0.417 0.667                         0.48
+probe_4b   cal         199   20  0.920  0.520 0.704                         0.23
+probe_4b   dev         100   10  0.896  0.504 0.730                         0.26
+probe_4b   test        247   37  0.952  0.548 0.684                         0.25
+det_only   train(oof)  297   21  0.824  0.416 0.663                         0.82
+det_only   cal         199   20  0.747  0.358 0.658                         0.65
+det_only   dev         100   10  0.896  0.364 0.580                         0.39
+det_only   test        247   37  0.968  0.554 0.688                         0.27
+stack_2b   train(oof)  297   21  0.849  0.499 0.710                         0.66
+stack_2b   cal         199   20  0.824  0.627 0.779                         0.58
+stack_2b   dev         100   10  0.906  0.495 0.690                         0.34
+stack_2b   test        247   37  0.976  0.633 0.741                         0.25
+stack_4b   train(oof)  297   21  0.864  0.502 0.704                         0.57
+stack_4b   cal         199   20  0.884  0.606 0.779                         0.47
+stack_4b   dev         100   10  0.900  0.463 0.670                         0.32
+stack_4b   test        247   37  0.981  0.647 0.745                         0.17
