@@ -1,0 +1,25 @@
+=== probe_2b_train300 (calibration frames only)
+alpha = 0.1: calibrated alert threshold p(high) >= 0.082 (target recall 0.90)
+  conformal alert                alerts  79 (0.32) | high caught 26/37 (recall 0.70) | false alerts 53/210 (0.25) | alert precision 0.33
+alpha = 0.2: calibrated alert threshold p(high) >= 0.129 (target recall 0.80)
+  conformal alert                alerts  59 (0.24) | high caught 25/37 (recall 0.68) | false alerts 34/210 (0.16) | alert precision 0.42
+=== probe_4b_train300 (calibration frames only)
+alpha = 0.1: calibrated alert threshold p(high) >= 0.065 (target recall 0.90)
+  conformal alert                alerts 104 (0.42) | high caught 37/37 (recall 1.00) | false alerts 67/210 (0.32) | alert precision 0.36
+alpha = 0.2: calibrated alert threshold p(high) >= 0.084 (target recall 0.80)
+  conformal alert                alerts  94 (0.38) | high caught 37/37 (recall 1.00) | false alerts 57/210 (0.27) | alert precision 0.39
+=== det_only (calibration frames only)
+alpha = 0.1: calibrated alert threshold p(high) >= 0.026 (target recall 0.90)
+  conformal alert                alerts 194 (0.79) | high caught 37/37 (recall 1.00) | false alerts 157/210 (0.75) | alert precision 0.19
+alpha = 0.2: calibrated alert threshold p(high) >= 0.032 (target recall 0.80)
+  conformal alert                alerts 166 (0.67) | high caught 37/37 (recall 1.00) | false alerts 129/210 (0.61) | alert precision 0.22
+=== stack_2b (calibration frames only)
+alpha = 0.1: calibrated alert threshold p(high) >= 0.036 (target recall 0.90)
+  conformal alert                alerts 152 (0.62) | high caught 37/37 (recall 1.00) | false alerts 115/210 (0.55) | alert precision 0.24
+alpha = 0.2: calibrated alert threshold p(high) >= 0.039 (target recall 0.80)
+  conformal alert                alerts 135 (0.55) | high caught 37/37 (recall 1.00) | false alerts 98/210 (0.47) | alert precision 0.27
+=== stack_4b (calibration frames only)
+alpha = 0.1: calibrated alert threshold p(high) >= 0.038 (target recall 0.90)
+  conformal alert                alerts 144 (0.58) | high caught 37/37 (recall 1.00) | false alerts 107/210 (0.51) | alert precision 0.26
+alpha = 0.2: calibrated alert threshold p(high) >= 0.049 (target recall 0.80)
+  conformal alert                alerts 108 (0.44) | high caught 37/37 (recall 1.00) | false alerts 71/210 (0.34) | alert precision 0.34
